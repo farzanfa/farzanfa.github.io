@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 
-const items = ["About", "Work", "Experience", "Skills", "Playground", "Contact"];
+const items = ["Work", "Experience", "Community", "Skills", "Contact"];
 
 export function MenuLinks() {
   const menu = useRef<HTMLDetailsElement>(null);

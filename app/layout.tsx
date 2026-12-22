@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import "@astryxdesign/core/reset.css";
 import "@astryxdesign/core/astryx.css";
-import "./theme/blueprint.css";
-import "./sheet.css";
-import { Providers } from "./sheet/providers";
+import "./theme/graphite.css";
+import "./site.css";
+import { Providers } from "./site/providers";
 
 export const metadata: Metadata = {
   title: "Farzan F A, Site Reliability Engineer",
@@ -27,7 +27,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
         />
       </head>
       <body><Providers>{children}</Providers></body>

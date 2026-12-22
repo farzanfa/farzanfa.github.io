@@ -1,74 +1,103 @@
-import { community, learning, links, skills } from "@/lib/portfolio";
-import { Hero } from "./sheet/hero";
-import { Work } from "./sheet/work";
-import { Experience } from "./sheet/experience";
-import { GardenPlot } from "./sheet/garden-plot";
-import { Contact } from "./sheet/contact";
-import { MenuLinks } from "./sheet/menu";
+import { Button } from "@astryxdesign/core/Button";
+import { builds, community, learning, links, roles, skills } from "@/lib/portfolio";
+import { Contact } from "./site/contact";
+import { GardenPlot } from "./site/garden-plot";
+import { MenuLinks } from "./site/menu";
+import { Pipeline } from "./site/pipeline";
+import { Mark, Tools } from "./site/tool";
 
 export default function Home() {
-  const today = new Date();
-  const now: [number, number] = [today.getUTCFullYear(), today.getUTCMonth() + 1];
-
   return (
     <>
-      <header className="container bar" id="top">
-        <a href="/" className="wordmark" aria-label="Farzan F A, home">Farzan F A</a>
-        <MenuLinks />
+      <header className="bar" id="top">
+        <nav className="container" aria-label="Main">
+          <a href="#top" className="wordmark">Farzan F A</a>
+          <MenuLinks />
+        </nav>
       </header>
 
       <main>
-        <Hero />
-
-        <section id="about" className="container about" aria-labelledby="about-title">
-          <figure className="fig portrait" data-slot="portrait">
-            <img src="/farzanfa.jpeg" alt="Farzan, smiling, seated in a wood-panelled room" width={1500} height={1125} />
+        <section id="about" className="container hero" aria-labelledby="hero-title">
+          <header>
+            <h1 id="hero-title">Hi, I’m Farzan.<br />I keep production running.</h1>
+            <p className="lead">Site Reliability Engineer at JIFFY.ai, working with AWS, Kubernetes and Terraform.</p>
+            <nav aria-label="Get in touch">
+              <Button label="Email me" variant="primary" size="lg" href={`mailto:${links.email}`} />
+              <Button label="See my work" size="lg" href="#work" />
+            </nav>
+          </header>
+          <figure className="portrait">
+            <img src="/farzanfa.jpeg" alt="Farzan, smiling, in a grey-green shirt" width={1500} height={1125} />
           </figure>
-          <article>
-            <h2 id="about-title">I turn brittle deploys into reliable, observable systems</h2>
-            <p className="lead">I think, then I build. That means automating everything, prototyping pipelines, and growing the AWS community in Trivandrum.</p>
-            <ul className="facts">
-              <li><strong>2+</strong><p>years of DevOps, across cloud, containers and CI/CD</p></li>
-              <li><strong>21</strong><p>Google Cloud skill badges</p></li>
-            </ul>
-          </article>
+          <ul className="facts">
+            <li><strong>2+ years</strong>of DevOps across cloud, containers and CI/CD</li>
+            <li><strong>AWS User Group</strong>leader in Trivandrum, and AWS Community Builder</li>
+            <li><strong>21 badges</strong>earned in Google Cloud skills</li>
+          </ul>
         </section>
 
-        <Work />
-        <Experience now={now} />
+        <Pipeline />
 
-        <section id="community" className="band" aria-labelledby="community-title">
-          <article className="container community">
+        <section id="work" className="container work" aria-labelledby="work-title">
+          <h2 id="work-title">Things I’ve built and run</h2>
+          <ul className="cards">
+            {builds.slice(0, 7).map((b) => (
+              <li key={b.title}>
+                <Mark name={b.tools[0]} className="art" />
+                <h3>{b.title}</h3>
+                <p>{b.detail}</p>
+                <footer><Tools names={b.tools} />{b.year && <time>{b.year}</time>}</footer>
+              </li>
+            ))}
+          </ul>
+          <ul className="more">
+            {builds.slice(7).map((b) => (
+              <li key={b.title}><Mark name={b.tools[0]} /><h3>{b.title}</h3><p>{b.detail}</p></li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="experience" className="container experience" aria-labelledby="experience-title">
+          <h2 id="experience-title">Where I’ve worked</h2>
+          <ol>
+            {roles.map((r) => (
+              <li key={r.company + r.role} data-now={!r.end || undefined}>
+                <p className="period">{r.period}</p>
+                <article>
+                  <h3>{r.role}</h3>
+                  <p className="company">{r.company}, {r.place}</p>
+                  <ul>{r.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="community" className="container" aria-labelledby="community-title">
+          <article className="community">
             <header>
-              <img src="/aws-user-group-leader-700.png" alt="AWS User Group Leader badge" width={606} height={700} />
               <h2 id="community-title">I lead the AWS user group in Trivandrum</h2>
-              <p className="lead">Meetups, talks and hands-on workshops, as an AWS Community Builder. If you build with AWS in Kerala, come say hi.</p>
-              <a href={links.userGroup} target="_blank" rel="noopener noreferrer">awsugtrivandrum.in</a>
+              <p className="lead">Meetups, talks and hands-on workshops. If you build with AWS in Kerala, come say hi.</p>
+              <a className="group-link" href={links.userGroup} target="_blank" rel="noopener noreferrer">Visit awsugtrivandrum.in</a>
             </header>
-            <ul className="before">
+            <img src="/aws-user-group-leader-700.png" alt="AWS User Group Leader badge" width={606} height={700} />
+            <ul>
               {community.map((c) => (
-                <li key={c.name}>
-                  <h3>{c.name}</h3>
-                  <p>{c.role}</p>
-                  <p className="num">{c.years}</p>
-                </li>
+                <li key={c.name}><h3>{c.name}</h3><p>{c.role}</p><p>{c.years}</p></li>
               ))}
             </ul>
           </article>
         </section>
 
         <section id="skills" className="container skills" aria-labelledby="skills-title">
-          <h2 id="skills-title">What I reach for, layer by layer</h2>
-          <table>
-            <thead><tr><th scope="col">Layer</th><th scope="col">Tools</th></tr></thead>
-            <tbody>
-              {skills.map((s) => (
-                <tr key={s.group}><th scope="row">{s.group}</th><td>{s.tools.join(", ")}</td></tr>
-              ))}
-            </tbody>
-          </table>
-          <h3>Studied</h3>
-          <ul className="learning">{learning.map((l) => <li key={l}>{l}</li>)}</ul>
+          <h2 id="skills-title">My toolkit</h2>
+          <ul>
+            {skills.map((s) => <li key={s.group}><h3>{s.group}</h3><Tools names={s.tools} /></li>)}
+            <li>
+              <h3>Education and courses</h3>
+              <ul className="learning">{learning.map((l) => <li key={l}>{l}</li>)}</ul>
+            </li>
+          </ul>
         </section>
 
         <GardenPlot />
@@ -76,15 +105,12 @@ export default function Home() {
       </main>
 
       <footer className="container close">
-        <p className="signoff">Made in Trivandrum, Kerala, with chai and curiosity.</p>
+        <p>© 2026 Farzan F A. Made in Trivandrum with chai and curiosity.</p>
         <p>
-          © 2026 Farzan F A, <a href="https://farzanfa.com">farzanfa.com</a>. Built with{" "}
-          <a href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a>, shipped on{" "}
-          <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>. Line drawings by{" "}
-          <a href="https://hairline.lucasmarkes.com" target="_blank" rel="noopener noreferrer">Hairline</a>. The first version was inspired by{" "}
-          <a href="https://yanliuportfolio.vercel.app" target="_blank" rel="noopener noreferrer">Yan Liu’s portfolio</a>.
+          Built with <a href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a> on{" "}
+          <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>. First version inspired by{" "}
+          <a href="https://yanliuportfolio.vercel.app" target="_blank" rel="noopener noreferrer">Yan Liu</a>.
         </p>
-        <a href="#top">Back to top</a>
       </footer>
     </>
   );

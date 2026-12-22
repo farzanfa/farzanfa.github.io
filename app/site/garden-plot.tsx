@@ -64,7 +64,7 @@ export function GardenPlot() {
     <section id="playground" className="container garden" aria-labelledby="garden-title">
       <header>
         <h2 id="garden-title">Plant a flower before you go</h2>
-        <p className="lead">Click anywhere in the plot. One flower per visitor.</p>
+        <p className="lead">Click anywhere in the garden. One flower per visitor.</p>
         <Button
           label={planted ? "You planted one" : "Plant one for me"}
           size="lg"
@@ -74,7 +74,7 @@ export function GardenPlot() {
         />
         <p className="garden-status" role="status">{status} {note}</p>
       </header>
-      <figure className="fig plot" data-open={(!planted && state === "ready") || undefined} onClick={onPlot} aria-label={`Community garden. ${status}`}>
+      <figure className="plot" data-open={(!planted && state === "ready") || undefined} onClick={onPlot} aria-label={`Community garden. ${status}`}>
         {flowers.map((f) => (
           <img key={f.id} src="/pixel-flower.svg" alt="" width={281} height={380} style={{ left: `${f.x}%`, top: `${f.y}%` }} />
         ))}

@@ -9,24 +9,31 @@ export const links = {
   userGroup: "https://awsugtrivandrum.in",
 };
 
-export type FigureName =
-  | "cabinet" | "relay" | "stack" | "branches" | "phosphor" | "riffle"
-  | "plot" | "slow" | "drawer" | "hub" | "settle";
-
-export type Build = { title: string; detail: string; year?: string; figure: FigureName };
+export type Build = { title: string; detail: string; year?: string; tools: string[] };
 
 export const builds: Build[] = [
-  { title: "EKS production upgrades", year: "2025", figure: "cabinet", detail: "Cluster upgrades on Amazon EKS, production included, with zero or minimal downtime through planning and backup strategies." },
-  { title: "Istio service mesh", year: "2025", figure: "relay", detail: "Secure service-to-service traffic and traffic management across workloads on EKS." },
-  { title: "Terraform modules", figure: "stack", detail: "AWS infrastructure provisioned as code, with security practices enforced end to end." },
-  { title: "GitHub Actions pipelines", year: "2025", figure: "branches", detail: "CI/CD for microservices, tuned for faster builds and more reliable deploys." },
-  { title: "AWS Transcribe Medical with Go", year: "2025", figure: "phosphor", detail: "Real-time medical transcription over WebSockets, with S3, Terraform and Docker." },
-  { title: "Mailweaver", year: "2025", figure: "riffle", detail: "A bulk email web app: Gmail OAuth, CSV personalization, recipient management and real-time tracking." },
-  { title: "Grafana and Loki monitoring", year: "2024", figure: "plot", detail: "Monitoring and logging at Feathersoft, for catching issues early and recovering faster." },
-  { title: "Jenkins and Flyway releases", year: "2024", figure: "slow", detail: "Version-controlled database migrations, automated inside the release pipeline." },
-  { title: "Docker microservice templates", figure: "drawer", detail: "Containerized services, run across dev, staging and production." },
-  { title: "Rancher cluster management", figure: "hub", detail: "Kubernetes clusters managed with Rancher and RKE." },
-  { title: "ArgoCD GitOps workflow", figure: "settle", detail: "Clusters brought into line with what is in Git." },
+  { title: "EKS production upgrades", year: "2025", tools: ["EKS", "Kubernetes", "AWS"], detail: "Cluster upgrades on Amazon EKS, production included, with zero or minimal downtime through planning and backup strategies." },
+  { title: "Istio service mesh", year: "2025", tools: ["Istio", "EKS"], detail: "Secure service-to-service traffic and traffic management across workloads on EKS." },
+  { title: "Medical transcription in Go", year: "2025", tools: ["Go", "AWS", "Docker", "Terraform"], detail: "Real-time AWS Transcribe Medical over WebSockets, with storage on S3." },
+  { title: "Mailweaver", year: "2025", tools: ["Gmail"], detail: "A bulk email web app: Gmail OAuth, CSV personalization, recipient management and real-time tracking." },
+  { title: "GitHub Actions pipelines", year: "2025", tools: ["GitHub Actions", "Docker"], detail: "CI/CD for microservices, tuned for faster builds and more reliable deploys." },
+  { title: "Grafana and Loki monitoring", year: "2024", tools: ["Grafana", "Loki"], detail: "Monitoring and logging at Feathersoft, for catching issues early and recovering faster." },
+  { title: "Terraform modules", tools: ["Terraform", "AWS"], detail: "AWS infrastructure provisioned as code, with security practices enforced end to end." },
+  { title: "Jenkins and Flyway releases", year: "2024", tools: ["Jenkins", "Flyway"], detail: "Version-controlled database migrations, automated inside the release pipeline." },
+  { title: "Docker microservice templates", tools: ["Docker"], detail: "Containerized services, run across dev, staging and production." },
+  { title: "Rancher cluster management", tools: ["Rancher"], detail: "Kubernetes clusters managed with Rancher and RKE." },
+  { title: "ArgoCD GitOps workflow", tools: ["ArgoCD"], detail: "Clusters brought into line with what is in Git." },
+];
+
+export type Stage = { name: string; title: string; detail: string; tools: string[] };
+
+/* The delivery path, told with work already listed on this page. */
+export const stages: Stage[] = [
+  { name: "Commit", title: "It starts in Git", detail: "Services, infrastructure and database migrations are all version-controlled, so every change can be reviewed.", tools: ["Git", "GitHub", "GitLab"] },
+  { name: "Build", title: "Pipelines do the repetitive part", detail: "GitHub Actions for microservices at Nubinix. Jenkins with Flyway migrations at Feathersoft.", tools: ["GitHub Actions", "Jenkins", "Flyway", "Docker"] },
+  { name: "Provision", title: "Infrastructure is code", detail: "AWS provisioned with Terraform, with security best practices enforced end to end.", tools: ["Terraform", "AWS", "Ansible"] },
+  { name: "Run", title: "Kubernetes carries the load", detail: "Workloads on Amazon EKS behind an Istio mesh, upgraded in production with zero or minimal downtime.", tools: ["EKS", "Istio", "Helm", "ArgoCD"] },
+  { name: "Observe", title: "Then I watch it", detail: "Grafana and Loki to catch issues early. SLOs, on-call and incident response at JIFFY.ai today.", tools: ["Grafana", "Prometheus", "Loki"] },
 ];
 
 export type Role = {
