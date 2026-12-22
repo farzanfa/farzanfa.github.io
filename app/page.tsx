@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <header className="bar" id="top">
         <nav className="container" aria-label="Main">
-          <a href="#top" className="wordmark">Farzan F A</a>
+          <a href="#top" className="wordmark"><img src="/logo.svg" alt="" width={40} height={40} />Farzan F A</a>
           <MenuLinks />
         </nav>
       </header>
@@ -32,7 +32,7 @@ export default function Home() {
           <ul className="facts">
             <li><strong>2+ years</strong>of DevOps across cloud, containers and CI/CD</li>
             <li><strong>AWS User Group</strong>leader in Trivandrum, and AWS Community Builder</li>
-            <li><strong>21 badges</strong>earned in Google Cloud skills</li>
+            <li><strong>Google Cloud</strong>skill badge holder</li>
           </ul>
         </section>
 
