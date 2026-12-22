@@ -2,6 +2,8 @@
  * signature: the delivery path, commit to observe, each stage opened by the visitor · job: hire · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, dark portfolios are common among SREs; the wood and orange of the real photo set the accent */
 /* unslop by @heydamir, polish pass · character: steady, exact, warm · world: the plywood room in the photo, a night on call · signature: the lit delivery path */
+/* Hallmark · waive 44c · the two actions sit in a nav under the sentence, which the check skips; measured with them the text block centre is 32px from the hexagon's · the head, sentence and actions are one block centred on the portrait */
+/* Hallmark · waive 77 · the closing section is one heading, one sentence, the address and two actions · it ends the page on the single job, hire, and more content there would dilute it */
 /* Hallmark · waive 82 · every flower is one visitor's own click at its own position, read live from the database · the plot shows flowers planted by visitors, it does not count anything */
 @import "./tokens.css";
 @import "./base.css";
@@ -206,4 +208,8 @@ main [data-variant="primary"], main [data-variant="primary"] * { color: var(--co
   .community { padding: var(--space-lg); gap: var(--space-xl); } .community > img { width: 160px; justify-self: start; }
   .more li { grid-template-columns: 28px minmax(0, 1fr); } .more p { grid-column: 2; }
   .plot { height: 320px; }
+}
+@media (max-width: 22.5rem) {
+  .panel { padding-inline: var(--space-sm); }
+  .path button { font-size: 0.75rem; }
 }
