@@ -19,21 +19,29 @@ export default function Home() {
       <main>
         <section id="about" className="container hero" aria-labelledby="hero-title">
           <header>
-            <h1 id="hero-title">I keep Kubernetes running in production</h1>
-            <p className="lead">I’m Farzan, a Site Reliability Engineer at JIFFY.ai working with AWS and Terraform.</p>
+            <h1 id="hero-title">Site <br />Reliability<br />Engineer</h1>
+            <p className="lead">I’m Farzan, a <strong>DevOps and platform engineer</strong> keeping Kubernetes running in production.</p>
             <nav aria-label="Get in touch">
               <Button label="Email me" variant="primary" size="lg" href={`mailto:${links.email}`} />
               <Button label="See my work" size="lg" href="#work" />
             </nav>
           </header>
-          <figure className="portrait">
-            <img src="/farzanfa.jpeg" alt="Farzan, smiling, in a grey-green shirt" width={1500} height={1125} />
+          <figure className="lid">
+            <picture className="lid-photo">
+              <img src="/farzanfa.jpeg" alt="Farzan, smiling, in a grey-green shirt" width={1500} height={1125} fetchPriority="high" />
+            </picture>
+            <ul className="stickers" aria-label="Credentials">
+              <li className="sticker sticker-aws">
+                <img src="/aws-user-group-leader-700.png" alt="AWS User Group Leader badge" width={606} height={700} />
+              </li>
+              <li className="sticker sticker-gcp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos.svg#google-cloud" /></svg>
+                <strong>Google Cloud</strong>{" "}
+                <small>skill badges</small>
+              </li>
+            </ul>
+            <figcaption><strong>Farzan F A</strong> JIFFY.ai, Trivandrum</figcaption>
           </figure>
-          <ul className="facts">
-            <li><strong>2+ years</strong>of DevOps across cloud, containers and CI/CD</li>
-            <li><strong>AWS User Group</strong>leader in Trivandrum, and AWS Community Builder</li>
-            <li><strong>Google Cloud</strong>skill badge holder</li>
-          </ul>
         </section>
 
         <Pipeline />
@@ -83,7 +91,7 @@ export default function Home() {
           <article className="community">
             <header>
               <h2 id="community-title">I lead the AWS user group in Trivandrum</h2>
-              <p className="lead">Meetups, talks and hands-on workshops. If you build with AWS in Kerala, come say hi.</p>
+              <p className="lead">I run meetups, talks and hands-on workshops, and I’m an AWS Community Builder. If you build with AWS in Kerala, come say hi.</p>
               <a className="group-link" href={links.userGroup} target="_blank" rel="noopener noreferrer">Visit awsugtrivandrum.in</a>
             </header>
             <img src="/aws-user-group-leader-700.png" alt="AWS User Group Leader badge" width={606} height={700} />

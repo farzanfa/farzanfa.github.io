@@ -1,4 +1,4 @@
-/* Hallmark · custom · genre: modern-minimal · redesign: full · hero: split, the portrait in colour · nav: sticky bar · footer: one line
+/* Hallmark · custom · genre: modern-minimal · redesign: full · hero: split, the portrait die-cut to the hexagon of the AWS badge · nav: sticky bar · footer: one line
  * signature: the delivery path, commit to observe, each stage opened by the visitor · job: hire · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, dark portfolios are common among SREs; the wood and orange of the real photo set the accent */
 /* unslop by @heydamir, polish pass · character: steady, exact, warm · world: the plywood room in the photo, a night on call · signature: the lit delivery path */
@@ -34,15 +34,33 @@ main > section > h2 { margin-bottom: var(--space-xl); }
 
 main [data-variant="primary"], main [data-variant="primary"] * { color: var(--color-accent-ink); }
 
-/* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl); align-items: center; align-content: center; min-height: min(calc(100svh - 72px), 860px); padding-block: var(--space-md); }
-.hero h1 { font-size: clamp(2.75rem, 5.4vw + 0.5rem, 5.25rem); line-height: 1.04; max-width: 11ch; }
-.hero .lead { margin-block: var(--space-lg) var(--space-xl); max-width: 36ch; }
+/* hero: the portrait is die-cut to the hexagon of the AWS badge, the badges are stuck across its edges, and the name sits in the cut corner */
+.hero { --svh: 1vh; --hex: clamp(320px, min(40vw, 86.6 * var(--svh) - 194px), 560px); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-xl); align-items: center; min-height: min(calc(100 * var(--svh) - 73px), 860px); padding-block: var(--space-lg); }
+@supports (height: 1svh) { .hero { --svh: 1svh; } }
+.hero h1 { max-width: none; font-size: clamp(3.25rem, 7.2vw, 6.5rem); line-height: 0.98; }
+.hero .lead { margin-block: var(--space-lg) var(--space-xl); max-width: min(32ch, calc(100% - var(--hex) * 0.2 + var(--space-md))); font-size: var(--text-lg); text-wrap: balance; }
+.hero .lead strong { color: var(--color-ink); font-weight: inherit; }
 .hero header nav, .contact nav { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.portrait { height: clamp(380px, 100svh - 250px, 640px); border-radius: var(--radius-card); overflow: hidden; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 40%; }
-.facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule-2); color: var(--color-ink-2); }
-.facts strong { display: block; color: var(--color-ink); font-size: var(--text-title); font-weight: 500; letter-spacing: 0; }
+/* --over is how far the Google sticker and the caption reach past the photo. --drop lowers the caption just enough to stay 16px clear of the cut edge:
+   0.2887 is a quarter of the hexagon's height over its width, 0.5774 is the slope of that edge (tan 30deg), 9rem is the widest the caption may get */
+.lid { --cut: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); --ring: var(--space-2xs); --over: max(var(--hex) * 0.16, var(--space-2xl) + var(--space-xs)); --cap-h: calc(var(--text-xl) * 1.25 + var(--text-sm) * 1.4);
+  --drop: min(0px, var(--hex) * 0.2887 - (9rem - var(--over)) * 0.5774 - var(--cap-h) - var(--space-md)); position: relative; width: var(--hex); aspect-ratio: 606 / 700; margin-right: var(--over); }
+.lid::before { content: ""; position: absolute; inset: calc(var(--ring) * -1.1547) calc(var(--ring) * -1); background: var(--color-ink); clip-path: var(--cut); }
+.lid-photo { position: absolute; inset: 0; overflow: hidden; background: var(--color-paper-2); clip-path: var(--cut); }
+.lid-photo img { position: absolute; left: -45.4%; top: 0; width: auto; max-width: none; height: 114%; }
+.stickers { position: absolute; inset: 0; }
+.sticker { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 606 / 700; background: var(--color-paper); clip-path: var(--cut); transform: translate(-50%, -50%) rotate(var(--tilt)); animation: sticker var(--dur-long) var(--ease-out) backwards; }
+.sticker-aws { --x: 0%; --y: 78%; --w: clamp(132px, var(--hex) * 0.36, 208px); --tilt: -7deg; padding: calc(var(--ring) * 1.1547) var(--ring); animation-delay: 160ms; }
+.sticker-aws img { width: 100%; height: 100%; }
+.sticker-gcp { --x: 100%; --y: 25%; --w: clamp(124px, var(--hex) * 0.28, 160px); --tilt: 6deg; display: grid; place-content: center; justify-items: center; color: var(--color-paper); text-align: center; animation-delay: 240ms; }
+.sticker-gcp::before { content: ""; position: absolute; inset: calc(var(--ring) * 1.1547) var(--ring); z-index: -1; background: var(--color-ink); clip-path: var(--cut); }
+.sticker-gcp svg { width: calc(var(--w) * 0.3); height: calc(var(--w) * 0.3); margin-bottom: var(--space-2xs); }
+.sticker-gcp strong { font-size: min(max(var(--text-sm), var(--w) * 0.1), var(--w) * 0.13); font-weight: 500; line-height: 1.25; }
+.sticker-gcp small { color: var(--color-paper-3); font-size: min(var(--text-xs), var(--w) * 0.12); line-height: 1.25; }
+.lid figcaption { position: absolute; right: calc(var(--over) * -1); bottom: var(--drop); color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.4; text-align: right; white-space: nowrap; }
+.lid figcaption strong { display: block; color: var(--color-ink); font-size: var(--text-xl); font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; }
+@keyframes sticker { from { transform: translate(-50%, -50%) rotate(0deg) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .sticker { animation: none; } }
 
 /* tools */
 .mark { width: 18px; height: 18px; flex: none; }
@@ -136,18 +154,31 @@ main [data-variant="primary"], main [data-variant="primary"] * { color: var(--co
 
 @media (max-width: 60rem) {
   .links { display: none; } .menu { display: block; }
-  .hero, .experience, .garden { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .experience, .garden { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .experience > h2 { position: static; margin-bottom: 0; }
   .cards > li:nth-child(n) { grid-column: span 6; } .cards > li:nth-child(1) { grid-column: 1 / -1; }
-  .hero { min-height: 0; }
+  .hero { --hex: clamp(264px, min(52vw - 60px, 86.6 * var(--svh) - 350px), 440px); grid-template-rows: auto auto 1fr; align-items: start; min-height: 0; padding-block: var(--space-xl) var(--space-lg); }
+  .hero header { display: contents; }
+  .hero h1 { grid-area: 1 / 1 / 2 / -1; margin-bottom: var(--space-xl); font-size: clamp(3.25rem, 11vw, 6.5rem); }
+  .hero h1 br:first-of-type { display: none; }
+  .hero .lead { grid-area: 2 / 1; max-width: 30ch; margin-block: 0 var(--space-lg); font-size: var(--text-lead); }
+  .hero header nav { grid-area: 3 / 1; }
+  .lid { --over: calc(var(--hex) * 0.2); grid-area: 2 / 2 / 4 / 3; margin-bottom: calc(var(--space-md) - var(--drop)); }
+  .sticker-aws { --w: clamp(116px, var(--hex) * 0.36, 208px); }
+  .sticker-gcp { --w: clamp(112px, var(--hex) * 0.3, 160px); }
   .community > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
-  .hero { padding-top: var(--space-md); gap: var(--space-lg); }
-  .hero .lead { margin-block: var(--space-md) var(--space-lg); }
-  .portrait { height: 340px; }
-  .facts, .skills > ul, .stage, .community { grid-template-columns: minmax(0, 1fr); }
-  .facts { gap: var(--space-md); }
+  .hero { --hex: min(100vw - 2 * var(--gutter) - 48px, 340px); grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-top: var(--space-lg); }
+  .hero h1 { margin-bottom: 0; font-size: clamp(2.75rem, 14vw, 4.5rem); }
+  .lid { --over: var(--space-lg); --cap-h: calc(var(--text-lg) * 1.25 + var(--text-sm) * 1.4); grid-area: 2 / 1; justify-self: center; margin: var(--space-xl) 0 calc(var(--space-lg) - var(--drop)); }
+  .lid figcaption strong { font-size: var(--text-lg); }
+  .hero .lead { grid-area: 3 / 1; }
+  .hero header nav { grid-area: 4 / 1; }
+  .lid-photo img { left: -51.3%; height: 121%; }
+  .sticker-aws { --x: 12%; --y: 86%; --w: clamp(108px, var(--hex) * 0.4, 124px); }
+  .sticker-gcp { --x: 90%; --y: 12%; --w: clamp(108px, var(--hex) * 0.38, 116px); }
+  .skills > ul, .stage, .community { grid-template-columns: minmax(0, 1fr); }
   .panel { padding: var(--space-lg) var(--space-md); }
   .path::before, .path::after { top: 23px; }
   .path i { width: 48px; height: 48px; } .path i .mark { width: 22px; height: 22px; }
