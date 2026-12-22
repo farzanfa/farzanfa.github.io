@@ -1,0 +1,5 @@
+node_modules/
+.next/
+.hallmark/
+.DS_Store
+*.tsbuildinfo

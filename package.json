@@ -7,14 +7,18 @@
     "start": "next start"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.32",
+    "@lucasmarkes/hairline": "^0.5.1",
+    "@stylexjs/stylex": "^0.19.2",
     "@supabase/supabase-js": "^2.99.3",
     "framer-motion": "^12.34.3",
     "matter-js": "^0.20.0",
-    "next": "^14.2.35",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.32",
     "@types/matter-js": "^0.20.2",
     "@types/node": "^25.3.0",
     "@types/react": "^19.2.14",
