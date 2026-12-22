@@ -19,8 +19,8 @@ export default function Home() {
       <main>
         <section id="about" className="container hero" aria-labelledby="hero-title">
           <header>
-            <h1 id="hero-title">Hi, I’m Farzan.<br />I keep production running.</h1>
-            <p className="lead">Site Reliability Engineer at JIFFY.ai, working with AWS, Kubernetes and Terraform.</p>
+            <h1 id="hero-title">I keep Kubernetes running in production</h1>
+            <p className="lead">I’m Farzan, a Site Reliability Engineer at JIFFY.ai working with AWS and Terraform.</p>
             <nav aria-label="Get in touch">
               <Button label="Email me" variant="primary" size="lg" href={`mailto:${links.email}`} />
               <Button label="See my work" size="lg" href="#work" />
