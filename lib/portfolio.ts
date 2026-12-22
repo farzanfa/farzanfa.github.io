@@ -12,17 +12,17 @@ export const links = {
 export type Build = { title: string; detail: string; year?: string; tools: string[] };
 
 export const builds: Build[] = [
-  { title: "EKS production upgrades", year: "2025", tools: ["EKS", "Kubernetes", "AWS"], detail: "Cluster upgrades on Amazon EKS, production included, with zero or minimal downtime through planning and backup strategies." },
-  { title: "Istio service mesh", year: "2025", tools: ["Istio", "EKS"], detail: "Secure service-to-service traffic and traffic management across workloads on EKS." },
+  { title: "EKS production upgrades", year: "2025", tools: ["EKS", "Kubernetes", "AWS"], detail: "Amazon EKS upgrades, production included, with zero or minimal downtime." },
+  { title: "Istio service mesh", year: "2025", tools: ["Istio", "EKS"], detail: "Secure service-to-service traffic across workloads on EKS." },
   { title: "Medical transcription in Go", year: "2025", tools: ["Go", "AWS", "Docker", "Terraform"], detail: "Real-time AWS Transcribe Medical over WebSockets, with storage on S3." },
-  { title: "Mailweaver", year: "2025", tools: ["Gmail"], detail: "A bulk email web app: Gmail OAuth, CSV personalization, recipient management and real-time tracking." },
-  { title: "GitHub Actions pipelines", year: "2025", tools: ["GitHub Actions", "Docker"], detail: "CI/CD for microservices, tuned for faster builds and more reliable deploys." },
-  { title: "Grafana and Loki monitoring", year: "2024", tools: ["Grafana", "Loki"], detail: "Monitoring and logging at Feathersoft, for catching issues early and recovering faster." },
-  { title: "Terraform modules", tools: ["Terraform", "AWS"], detail: "AWS infrastructure provisioned as code, with security practices enforced end to end." },
-  { title: "Jenkins and Flyway releases", year: "2024", tools: ["Jenkins", "Flyway"], detail: "Version-controlled database migrations, automated inside the release pipeline." },
-  { title: "Docker microservice templates", tools: ["Docker"], detail: "Containerized services, run across dev, staging and production." },
-  { title: "Rancher cluster management", tools: ["Rancher"], detail: "Kubernetes clusters managed with Rancher and RKE." },
-  { title: "ArgoCD GitOps workflow", tools: ["ArgoCD"], detail: "Clusters brought into line with what is in Git." },
+  { title: "Mailweaver", year: "2025", tools: ["Gmail"], detail: "Bulk email with Gmail sign-in, CSV personalization and real-time tracking." },
+  { title: "GitHub Actions pipelines", year: "2025", tools: ["GitHub Actions", "Docker"], detail: "Faster builds and more reliable deploys for microservices." },
+  { title: "Grafana and Loki monitoring", year: "2024", tools: ["Grafana", "Loki"], detail: "Monitoring and logging that catches issues early." },
+  { title: "Terraform modules", tools: ["Terraform", "AWS"], detail: "AWS infrastructure as code, with security enforced end to end." },
+  { title: "Jenkins and Flyway releases", year: "2024", tools: ["Jenkins", "Flyway"], detail: "Database migrations automated in the release pipeline." },
+  { title: "Docker microservice templates", tools: ["Docker"], detail: "Containers for dev, staging and production." },
+  { title: "Rancher cluster management", tools: ["Rancher"], detail: "Kubernetes clusters on Rancher and RKE." },
+  { title: "ArgoCD GitOps workflow", tools: ["ArgoCD"], detail: "Clusters kept in line with Git." },
 ];
 
 export type Stage = { name: string; title: string; detail: string; tools: string[] };
@@ -60,8 +60,8 @@ export const roles: Role[] = [
     company: "Nubinix Technologies", role: "DevOps Engineer", place: "Kochi, India",
     period: "May 2025 to Feb 2026", start: [2025, 5], end: [2026, 2],
     notes: [
-      "Managed and optimized Kubernetes workloads on Amazon EKS, with an Istio service mesh for secure service-to-service traffic.",
       "Led EKS cluster upgrades, including production, with zero or minimal downtime through careful planning and backup strategies.",
+      "Managed and optimized Kubernetes workloads on Amazon EKS, with an Istio service mesh for secure service-to-service traffic.",
       "Built an AWS Transcribe and Go integration for real-time speech-to-text in client applications.",
       "Provisioned AWS infrastructure with Terraform, enforcing security best practices end to end.",
       "Designed and tuned GitHub Actions pipelines for microservices: faster builds, more reliable deploys.",

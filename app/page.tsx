@@ -66,7 +66,13 @@ export default function Home() {
                 <article>
                   <h3>{r.role}</h3>
                   <p className="company">{r.company}, {r.place}</p>
-                  <ul>{r.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+                  <p className="note">{r.notes[0]}</p>
+                  {r.notes.length > 1 && (
+                    <details>
+                      <summary><span className="more-label">Show more</span><span className="less-label">Show less</span><span className="visually-hidden"> about {r.role} at {r.company}</span></summary>
+                      <ul>{r.notes.slice(1).map((n) => <li key={n}>{n}</li>)}</ul>
+                    </details>
+                  )}
                 </article>
               </li>
             ))}
