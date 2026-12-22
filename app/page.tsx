@@ -18,19 +18,17 @@ export default function Home() {
 
       <main>
         <section id="about" className="container hero" aria-labelledby="hero-title">
-          <header>
-            <h1 id="hero-title">Site <br />Reliability<br />Engineer</h1>
-            <p className="lead">I’m Farzan, a <strong>DevOps and platform engineer</strong> keeping Kubernetes running in production.</p>
-            <nav aria-label="Get in touch">
-              <Button label="Email me" variant="primary" size="lg" href={`mailto:${links.email}`} />
-              <Button label="See my work" size="lg" href="#work" />
-            </nav>
-          </header>
+          <h1 id="hero-title">Site <br />Reliability <br />Engineer</h1>
+          <p className="lead">I’m Farzan, a <strong>DevOps and platform engineer</strong> keeping Kubernetes running in production.</p>
+          <nav aria-label="Next steps">
+            <Button label="Email me" variant="primary" size="lg" href={`mailto:${links.email}`} />
+            <Button label="See my work" size="lg" href="#work" />
+          </nav>
           <figure className="lid">
             <picture className="lid-photo">
               <img src="/farzanfa.jpeg" alt="Farzan, smiling, in a grey-green shirt" width={1500} height={1125} fetchPriority="high" />
             </picture>
-            <ul className="stickers" aria-label="Credentials">
+            <ul className="stickers" role="list" aria-label="Credentials">
               <li className="sticker sticker-aws">
                 <img src="/aws-user-group-leader-700.png" alt="AWS User Group Leader badge" width={606} height={700} />
               </li>
@@ -77,7 +75,7 @@ export default function Home() {
                   <p className="note">{r.notes[0]}</p>
                   {r.notes.length > 1 && (
                     <details>
-                      <summary><span className="more-label">Show more</span><span className="less-label">Show less</span><span className="visually-hidden"> about {r.role} at {r.company}</span></summary>
+                      <summary><b className="more-label">Show more</b><b className="less-label">Show less</b><small className="visually-hidden"> about {r.role} at {r.company}</small></summary>
                       <ul>{r.notes.slice(1).map((n) => <li key={n}>{n}</li>)}</ul>
                     </details>
                   )}

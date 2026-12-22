@@ -1,4 +1,4 @@
-/* Hallmark · custom · genre: modern-minimal · redesign: full · hero: split, the portrait die-cut to the hexagon of the AWS badge · nav: sticky bar · footer: one line
+/* Hallmark · custom · genre: modern-minimal · redesign: full · hero: split, the portrait die-cut to the hexagon of the AWS badge with the head standing out of it · nav: sticky bar · footer: one line
  * signature: the delivery path, commit to observe, each stage opened by the visitor · job: hire · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, dark portfolios are common among SREs; the wood and orange of the real photo set the accent */
 /* unslop by @heydamir, polish pass · character: steady, exact, warm · world: the plywood room in the photo, a night on call · signature: the lit delivery path */
@@ -34,25 +34,36 @@ main > section > h2 { margin-bottom: var(--space-xl); }
 
 main [data-variant="primary"], main [data-variant="primary"] * { color: var(--color-accent-ink); }
 
-/* hero: the portrait is die-cut to the hexagon of the AWS badge, the badges are stuck across its edges, and the name sits in the cut corner */
-.hero { --svh: 1vh; --hex: clamp(320px, min(40vw, 86.6 * var(--svh) - 194px), 560px); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-xl); align-items: center; min-height: min(calc(100 * var(--svh) - 73px), 860px); padding-block: var(--space-lg); }
+/* hero: the portrait is die-cut to the hexagon of the AWS badge and the head stands out of its top edge; the badges are stuck across its edges and the name sits in the cut corner.
+   --hex is the hexagon width and sizes every part. --pop is how far the head rises above it. 78.7 and 176px keep the head, hexagon and padding inside the screen under the 73px bar */
+.hero { --svh: 1vh; --hex: clamp(320px, min(40vw, 78.7 * var(--svh) - 176px), 560px); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto auto 1fr; column-gap: var(--space-xl); align-items: start; min-height: min(calc(100 * var(--svh) - 73px), 860px); padding-block: var(--space-lg); }
 @supports (height: 1svh) { .hero { --svh: 1svh; } }
-.hero h1 { max-width: none; font-size: clamp(3.25rem, 7.2vw, 6.5rem); line-height: 0.98; }
-.hero .lead { margin-block: var(--space-lg) var(--space-xl); max-width: min(32ch, calc(100% - var(--hex) * 0.2 + var(--space-md))); font-size: var(--text-lg); text-wrap: balance; }
+.hero h1 { grid-area: 2 / 1; max-width: none; margin-left: -0.07em; font-size: clamp(3.25rem, min(7.2vw, 16.5 * var(--svh)), 6.5rem); line-height: 0.98; }
+.hero .lead { grid-area: 3 / 1; margin-block: var(--space-lg) var(--space-xl); max-width: min(21.2em, calc(100% - var(--hex) * 0.2 + var(--space-md))); font-size: var(--text-lg); text-wrap: balance; }
 .hero .lead strong { color: var(--color-ink); font-weight: inherit; }
-.hero header nav, .contact nav { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.hero > nav { grid-area: 4 / 1; width: fit-content; }
+.hero > nav > * { flex-grow: 1; max-width: 10rem; }
+.hero > nav, .contact nav { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 /* --over is how far the Google sticker and the caption reach past the photo. --drop lowers the caption just enough to stay 16px clear of the cut edge:
-   0.2887 is a quarter of the hexagon's height over its width, 0.5774 is the slope of that edge (tan 30deg), 9rem is the widest the caption may get */
-.lid { --cut: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); --ring: var(--space-2xs); --over: max(var(--hex) * 0.16, var(--space-2xl) + var(--space-xs)); --cap-h: calc(var(--text-xl) * 1.25 + var(--text-sm) * 1.4);
-  --drop: min(0px, var(--hex) * 0.2887 - (9rem - var(--over)) * 0.5774 - var(--cap-h) - var(--space-md)); position: relative; width: var(--hex); aspect-ratio: 606 / 700; margin-right: var(--over); }
+   0.2887 is a quarter of the hexagon height over its width, 0.5774 is the slope of that edge (tan 30deg), 9rem is the widest the caption may get.
+   --photo-x, --photo-y and --photo-h place the 1500 x 1125 photo so the face is centred and the hair clears the top point by --pop; retune them if the photo changes */
+.lid { --cut: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); --ring: var(--space-2xs); --pop: calc(var(--hex) * 0.115); --lid-h: calc(var(--hex) * 700 / 606); --photo-x: calc(var(--hex) * -0.612); --photo-y: calc(var(--lid-h) * -0.317); --photo-h: calc(var(--lid-h) * 1.34); --over: max(var(--hex) * 0.16, var(--space-2xl) + var(--space-xs)); --cap-h: calc(var(--text-xl) * 1.25 + var(--text-sm) * 1.4);
+  --drop: min(0px, var(--hex) * 0.2887 - (9rem - var(--over)) * 0.5774 - var(--cap-h) - var(--space-md)); grid-area: 1 / 2 / -1 / 3; align-self: center; position: relative; isolation: isolate; width: var(--hex); aspect-ratio: 606 / 700; margin: var(--pop) var(--over) 0 0; }
 .lid::before { content: ""; position: absolute; inset: calc(var(--ring) * -1.1547) calc(var(--ring) * -1); background: var(--color-ink); clip-path: var(--cut); }
 .lid-photo { position: absolute; inset: 0; overflow: hidden; background: var(--color-paper-2); clip-path: var(--cut); }
-.lid-photo img { position: absolute; left: -45.4%; top: 0; width: auto; max-width: none; height: 114%; }
+.lid-photo img { position: absolute; left: var(--photo-x); top: var(--photo-y); width: auto; max-width: none; height: var(--photo-h); }
+/* the same photo drawn again in the same place, masked to the head alone, so the hair crosses the frame. The layer is only as wide as the frame and runs from 12% above it to 22% down it,
+   which holds the head, so it adds no width to the page; --at repeats the photo placement from that higher origin. Until the mask file has loaded, or where masks are not supported, nothing is drawn and the hexagon simply crops the photo */
+@supports ((mask-image: url("/farzanfa-head-mask.png")) or (-webkit-mask-image: url("/farzanfa-head-mask.png"))) {
+  .lid::after { --at: var(--photo-x) calc(var(--photo-y) + var(--lid-h) * 0.12) / auto var(--photo-h) no-repeat; content: ""; position: absolute; inset: calc(var(--lid-h) * -0.12) 0 auto; height: calc(var(--lid-h) * 0.34);
+    background: url("/farzanfa.jpeg") var(--at); -webkit-mask: url("/farzanfa-head-mask.png") var(--at); mask: url("/farzanfa-head-mask.png") var(--at); pointer-events: none; }
+}
+.stickers, .lid figcaption { z-index: 1; }
 .stickers { position: absolute; inset: 0; }
 .sticker { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 606 / 700; background: var(--color-paper); clip-path: var(--cut); transform: translate(-50%, -50%) rotate(var(--tilt)); animation: sticker var(--dur-long) var(--ease-out) backwards; }
 .sticker-aws { --x: 0%; --y: 78%; --w: clamp(132px, var(--hex) * 0.36, 208px); --tilt: -7deg; padding: calc(var(--ring) * 1.1547) var(--ring); animation-delay: 160ms; }
-.sticker-aws img { width: 100%; height: 100%; }
-.sticker-gcp { --x: 100%; --y: 25%; --w: clamp(124px, var(--hex) * 0.28, 160px); --tilt: 6deg; display: grid; place-content: center; justify-items: center; color: var(--color-paper); text-align: center; animation-delay: 240ms; }
+.sticker-aws img { width: 100%; height: 100%; color: transparent; }
+.sticker-gcp { --x: 100%; --y: 25%; --w: clamp(124px, var(--hex) * 0.28, 160px); --tilt: 6deg; display: grid; place-content: center; justify-items: center; min-width: max-content; padding-inline: calc(var(--ring) + var(--space-2xs)); color: var(--color-paper); text-align: center; animation-delay: 240ms; }
 .sticker-gcp::before { content: ""; position: absolute; inset: calc(var(--ring) * 1.1547) var(--ring); z-index: -1; background: var(--color-ink); clip-path: var(--cut); }
 .sticker-gcp svg { width: calc(var(--w) * 0.3); height: calc(var(--w) * 0.3); margin-bottom: var(--space-2xs); }
 .sticker-gcp strong { font-size: min(max(var(--text-sm), var(--w) * 0.1), var(--w) * 0.13); font-weight: 500; line-height: 1.25; }
@@ -117,6 +128,7 @@ main [data-variant="primary"], main [data-variant="primary"] * { color: var(--co
 .experience summary { display: inline-flex; align-items: center; min-height: 44px; border-radius: var(--radius-control); color: var(--color-ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; cursor: pointer; list-style: none; }
 .experience summary::-webkit-details-marker { display: none; }
 .experience summary:hover { color: var(--color-accent); }
+.experience summary b { font-weight: inherit; }
 .less-label, [open] > summary .more-label { display: none; } [open] > summary .less-label { display: inline; }
 .experience article ul { display: grid; gap: var(--space-xs); margin-top: var(--space-xs); color: var(--color-ink-2); }
 
@@ -146,7 +158,7 @@ main [data-variant="primary"], main [data-variant="primary"] * { color: var(--co
 
 /* contact, close */
 .contact > h2 { margin-bottom: var(--space-md); }
-.mail { display: inline-block; font-size: clamp(1.75rem, 9.2vw, 8.4rem); font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1.15; color: var(--color-ink); text-decoration: none; }
+.mail { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-size: clamp(1.75rem, 9.2vw, 8.4rem); font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1.15; color: var(--color-ink); text-decoration: none; }
 .mail:hover { text-decoration: underline; text-decoration-thickness: 0.05em; }
 .contact nav { margin-block: var(--space-xl) var(--space-lg); }
 .contact > p, .close { color: var(--color-ink-2); }
@@ -157,27 +169,31 @@ main [data-variant="primary"], main [data-variant="primary"] * { color: var(--co
   .experience, .garden { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .experience > h2 { position: static; margin-bottom: 0; }
   .cards > li:nth-child(n) { grid-column: span 6; } .cards > li:nth-child(1) { grid-column: 1 / -1; }
-  .hero { --hex: clamp(264px, min(52vw - 60px, 86.6 * var(--svh) - 350px), 440px); grid-template-rows: auto auto 1fr; align-items: start; min-height: 0; padding-block: var(--space-xl) var(--space-lg); }
-  .hero header { display: contents; }
-  .hero h1 { grid-area: 1 / 1 / 2 / -1; margin-bottom: var(--space-xl); font-size: clamp(3.25rem, 11vw, 6.5rem); }
+  .hero { --hex: clamp(264px, min(52vw - 60px, 78.7 * var(--svh) - 318px), 440px); grid-template-rows: auto auto 1fr; min-height: 0; padding-block: var(--space-xl) var(--space-lg); }
+  .hero h1 { grid-area: 1 / 1 / 2 / -1; margin-bottom: var(--space-xl); font-size: clamp(3.25rem, min(11vw, 14 * var(--svh)), 6.5rem); }
   .hero h1 br:first-of-type { display: none; }
-  .hero .lead { grid-area: 2 / 1; max-width: 30ch; margin-block: 0 var(--space-lg); font-size: var(--text-lead); }
-  .hero header nav { grid-area: 3 / 1; }
-  .lid { --over: calc(var(--hex) * 0.2); grid-area: 2 / 2 / 4 / 3; margin-bottom: calc(var(--space-md) - var(--drop)); }
+  .hero .lead { grid-area: 2 / 1; max-width: 20em; margin-block: 0 var(--space-lg); font-size: var(--text-lead); }
+  .hero > nav { grid-area: 3 / 1; }
+  .lid { --over: calc(var(--hex) * 0.2); grid-area: 2 / 2 / 4 / 3; align-self: start; margin-bottom: calc(var(--space-md) - var(--drop)); }
   .sticker-aws { --w: clamp(116px, var(--hex) * 0.36, 208px); }
   .sticker-gcp { --w: clamp(112px, var(--hex) * 0.3, 160px); }
   .community > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 40.0625rem) and (max-width: 60rem) and (max-height: 30rem) {
+  .hero { padding-block: var(--space-lg); }
+  .hero h1 { grid-area: 1 / 1; margin-bottom: var(--space-md); font-size: var(--text-display-s); }
+  .lid { grid-area: 1 / 2 / 4 / 3; }
+  .sticker-aws { --x: 12%; }
+}
 @media (max-width: 40rem) {
-  .hero { --hex: min(100vw - 2 * var(--gutter) - 48px, 340px); grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-top: var(--space-lg); }
+  .hero { --hex: min(100vw - 2 * var(--gutter) - 48px, 340px, max(240px, 90.2 * var(--svh) - 338px)); grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-top: var(--space-lg); }
   .hero h1 { margin-bottom: 0; font-size: clamp(2.75rem, 14vw, 4.5rem); }
-  .lid { --over: var(--space-lg); --cap-h: calc(var(--text-lg) * 1.25 + var(--text-sm) * 1.4); grid-area: 2 / 1; justify-self: center; margin: var(--space-xl) 0 calc(var(--space-lg) - var(--drop)); }
+  .hero .lead { grid-area: 2 / 1; margin-block: var(--space-lg) 0; }
+  .lid { --over: var(--space-lg); --cap-h: calc(var(--text-lg) * 1.25 + var(--text-sm) * 1.4); grid-area: 3 / 1; justify-self: center; margin: calc(var(--space-lg) + var(--pop)) 0 calc(var(--space-lg) - var(--drop)); }
   .lid figcaption strong { font-size: var(--text-lg); }
-  .hero .lead { grid-area: 3 / 1; }
-  .hero header nav { grid-area: 4 / 1; }
-  .lid-photo img { left: -51.3%; height: 121%; }
+  .hero > nav { grid-area: 4 / 1; }
   .sticker-aws { --x: 12%; --y: 86%; --w: clamp(108px, var(--hex) * 0.4, 124px); }
-  .sticker-gcp { --x: 90%; --y: 12%; --w: clamp(108px, var(--hex) * 0.38, 116px); }
+  .sticker-gcp { --x: 88%; --y: 46%; --w: clamp(108px, var(--hex) * 0.38, 116px); }
   .skills > ul, .stage, .community { grid-template-columns: minmax(0, 1fr); }
   .panel { padding: var(--space-lg) var(--space-md); }
   .path::before, .path::after { top: 23px; }
