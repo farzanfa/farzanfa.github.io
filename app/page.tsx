@@ -32,10 +32,12 @@ export default function Home() {
               <li className="sticker sticker-aws">
                 <img src="/aws-user-group-leader-700.png" alt="AWS User Group Leader badge" width={606} height={700} />
               </li>
-              <li className="sticker sticker-gcp">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos.svg#google-cloud" /></svg>
-                <strong>Google Cloud</strong>{" "}
-                <small>skill badges</small>
+              <li className="sticker sticker-clouds">
+                <ul role="list" aria-label="Clouds I work on">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos.svg#google-cloud" /></svg>Google Cloud</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos.svg#aws" /></svg>AWS</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos.svg#azure" /></svg>Azure</li>
+                </ul>
               </li>
             </ul>
             <figcaption><strong>Farzan F A</strong> JIFFY.ai, Trivandrum</figcaption>

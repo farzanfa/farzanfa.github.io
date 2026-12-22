@@ -59,7 +59,7 @@ main [data-variant="primary"], main [data-variant="primary"] * { color: var(--co
 .hero > nav { grid-area: 4 / 1; width: fit-content; }
 .hero > nav > * { flex-grow: 1; max-width: 10rem; }
 .hero > nav, .contact nav { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-/* --over is how far the Google sticker and the caption reach past the photo. --drop lowers the caption just enough to stay 16px clear of the cut edge:
+/* --over is how far the clouds sticker and the caption reach past the photo. --drop lowers the caption just enough to stay 16px clear of the cut edge:
    0.2887 is a quarter of the hexagon height over its width, 0.5774 is the slope of that edge (tan 30deg), 9rem is the widest the caption may get.
    --photo-x, --photo-y and --photo-h place the 1500 x 1125 photo so the face is centred and the hair clears the top point by --pop; retune them if the photo changes */
 .lid { --cut: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); --ring: var(--space-2xs); --pop: calc(var(--hex) * 0.115); --lid-h: calc(var(--hex) * 700 / 606); --photo-x: calc(var(--hex) * -0.612); --photo-y: calc(var(--lid-h) * -0.317); --photo-h: calc(var(--lid-h) * 1.34); --over: max(var(--hex) * 0.16, var(--space-2xl) + var(--space-xs)); --cap-h: calc(var(--text-xl) * 1.25 + var(--text-sm) * 1.4);
@@ -78,13 +78,13 @@ main [data-variant="primary"], main [data-variant="primary"] * { color: var(--co
 .sticker { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 606 / 700; background: var(--color-paper); clip-path: var(--cut); transform: translate(-50%, -50%) rotate(var(--tilt)); animation: sticker var(--dur-long) var(--ease-out) backwards; }
 .sticker-aws { --x: 0%; --y: 78%; --w: clamp(132px, var(--hex) * 0.36, 208px); --tilt: -7deg; padding: calc(var(--ring) * 1.1547) var(--ring); animation-delay: 160ms; }
 .sticker-aws img { width: 100%; height: 100%; color: transparent; }
-.sticker-gcp { --x: 100%; --y: 25%; --w: clamp(124px, var(--hex) * 0.28, 160px); --tilt: 6deg; display: grid; place-content: center; justify-items: center; min-width: max-content; padding-inline: calc(var(--ring) + var(--space-2xs)); color: var(--color-ink); text-align: center; animation-delay: 240ms; }
-.sticker-gcp { background: var(--glass-solid); }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sticker-gcp { background: var(--glass); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); } }
-.sticker-gcp::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, var(--glass-shine), transparent 42%); }
-.sticker-gcp svg { width: calc(var(--w) * 0.3); height: calc(var(--w) * 0.3); margin-bottom: var(--space-2xs); }
-.sticker-gcp strong { font-size: min(max(var(--text-sm), var(--w) * 0.1), var(--w) * 0.13); font-weight: 600; line-height: 1.25; }
-.sticker-gcp small { color: var(--color-ink-2); font-size: min(var(--text-xs), var(--w) * 0.12); line-height: 1.25; }
+.sticker-clouds { --x: 100%; --y: 25%; --w: clamp(124px, var(--hex) * 0.28, 160px); --tilt: 6deg; display: grid; place-content: center; justify-items: center; min-width: max-content; padding-inline: calc(var(--ring) + var(--space-2xs)); color: var(--color-ink); animation-delay: 240ms; }
+.sticker-clouds { background: var(--glass-solid); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sticker-clouds { background: var(--glass); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); } }
+.sticker-clouds::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, var(--glass-shine), transparent 42%); }
+.sticker-clouds ul { display: grid; gap: var(--space-2xs); }
+.sticker-clouds li { display: flex; align-items: center; gap: var(--space-xs); font-size: max(var(--text-xs), var(--w) * 0.1); font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.sticker-clouds svg { flex: none; width: 1.25em; height: 1.25em; }
 .lid figcaption { position: absolute; right: calc(var(--over) * -1); bottom: var(--drop); color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.4; text-align: right; white-space: nowrap; }
 .lid figcaption strong { display: block; color: var(--color-ink); font-size: var(--text-xl); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
 @keyframes sticker { from { transform: translate(-50%, -50%) rotate(0deg) scale(1.08); } }
@@ -193,7 +193,7 @@ main [data-variant="primary"], main [data-variant="primary"] * { color: var(--co
   .hero > nav { grid-area: 3 / 1; }
   .lid { --over: calc(var(--hex) * 0.2); grid-area: 2 / 2 / 4 / 3; align-self: start; margin-bottom: calc(var(--space-md) - var(--drop)); }
   .sticker-aws { --w: clamp(116px, var(--hex) * 0.36, 208px); }
-  .sticker-gcp { --w: clamp(112px, var(--hex) * 0.3, 160px); }
+  .sticker-clouds { --w: clamp(112px, var(--hex) * 0.3, 160px); }
   .community > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 40.0625rem) and (max-width: 60rem) and (max-height: 30rem) {
@@ -210,7 +210,7 @@ main [data-variant="primary"], main [data-variant="primary"] * { color: var(--co
   .lid figcaption strong { font-size: var(--text-lg); }
   .hero > nav { grid-area: 4 / 1; }
   .sticker-aws { --x: 12%; --y: 86%; --w: clamp(108px, var(--hex) * 0.4, 124px); }
-  .sticker-gcp { --x: 88%; --y: 46%; --w: clamp(108px, var(--hex) * 0.38, 116px); }
+  .sticker-clouds { --x: 84%; --y: 46%; --w: clamp(108px, var(--hex) * 0.38, 116px); } .sticker-clouds li { gap: var(--space-2xs); }
   .skills > ul, .stage, .community { grid-template-columns: minmax(0, 1fr); }
   .panel { padding: var(--space-lg) var(--space-md); }
   .path::before, .path::after { top: 23px; }

@@ -104,7 +104,7 @@ export const community = [
 ];
 
 export const skills = [
-  { group: "Cloud", tools: ["AWS", "EC2", "S3", "EKS", "ECS", "IAM", "VPC", "ELB, ALB and NLB", "Auto Scaling"] },
+  { group: "Cloud", tools: ["AWS", "Google Cloud", "Azure", "EC2", "S3", "EKS", "ECS", "IAM", "VPC", "ELB, ALB and NLB", "Auto Scaling"] },
   { group: "Containers", tools: ["Kubernetes", "Docker", "Helm", "Istio", "ArgoCD", "Rancher", "RKE"] },
   { group: "CI/CD and IaC", tools: ["Jenkins", "GitHub Actions", "GitLab CI/CD", "Bitbucket Pipelines", "Terraform", "Ansible", "Flyway"] },
   { group: "Observability", tools: ["Grafana", "Loki", "Prometheus"] },
