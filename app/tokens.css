@@ -9,11 +9,14 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1280px; --gutter: 40px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(18% 0.006 70); --color-paper-2: oklch(22% 0.007 70); --color-paper-3: oklch(27% 0.008 70);
-  --color-ink: oklch(96% 0.004 70); --color-ink-2: oklch(78% 0.008 70); --color-muted: oklch(66% 0.008 70);
-  --color-rule: oklch(96% 0.004 70 / 0.24); --color-rule-2: oklch(96% 0.004 70 / 0.1);
-  --color-accent: oklch(77% 0.16 58); --color-accent-ink: oklch(18% 0.02 58); --color-focus: oklch(77% 0.16 58);
-  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 16px; --radius-control: 10px; --radius-tag: 6px;
-  --tracking-display: -0.03em; --display-weight: 500;
+  --color-paper: oklch(13% 0.003 270); --color-paper-2: oklch(21% 0.004 270); --color-paper-3: oklch(28% 0.005 270);
+  --color-ink: oklch(97% 0.002 270); --color-ink-2: oklch(80% 0.004 270); --color-muted: oklch(67% 0.005 270);
+  --color-rule: oklch(97% 0.002 270 / 0.24); --color-rule-2: oklch(97% 0.002 270 / 0.1);
+  --color-accent: oklch(71% 0.16 252); --color-accent-fill: oklch(56% 0.2 256); --color-on-fill: oklch(100% 0 0); --color-accent-ink: oklch(13% 0.003 270); --color-focus: oklch(71% 0.16 252);
+  /* glass: a clear tinted pane that blurs and saturates what is behind it, lit along its top edge */
+  --glass: oklch(32% 0.006 270 / 0.52); --glass-solid: oklch(24% 0.005 270); --glass-edge: oklch(100% 0 0 / 0.12); --glass-shine: oklch(100% 0 0 / 0.26); --glass-shadow: oklch(0% 0 0 / 0.36);
+  --glass-filter: blur(22px) saturate(180%); --glass-light: inset 0 1px 0 var(--glass-shine), inset 0 0 0 1px var(--glass-edge), 0 10px 32px var(--glass-shadow);
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Geist", ui-sans-serif, system-ui, sans-serif; --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Geist", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 28px; --radius-control: 999px; --radius-tag: 999px; --space-card: 32px;
+  --tracking-display: -0.025em; --display-weight: 600;
 }
