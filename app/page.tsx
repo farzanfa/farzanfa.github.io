@@ -18,8 +18,11 @@ export default function Home() {
 
       <main>
         <section id="about" className="container hero" aria-labelledby="hero-title">
-          <h1 id="hero-title">Site <br />Reliability <br />Engineer</h1>
-          <p className="lead">I’m Farzan, a <strong>DevOps and platform engineer</strong> keeping Kubernetes running in production.</p>
+          <ul className="sky" aria-hidden="true">
+            {["Kubernetes", "Docker", "Terraform", "Grafana", "ArgoCD", "Helm", "GitHub Actions", "Prometheus"].map((n) => <li key={n}><Mark name={n} className="sky-mark" /></li>)}
+          </ul>
+          <h1 id="hero-title">Ship fast. <br />Stay up. <br />Sleep well.</h1>
+          <p className="lead">I’m Farzan, an <strong>SRE and DevOps engineer</strong> keeping Kubernetes running in production.</p>
           <nav aria-label="Next steps">
             <Button label="Email me" variant="primary" size="lg" href={`mailto:${links.email}`} />
             <Button label="See my work" size="lg" href="#work" />
@@ -32,15 +35,12 @@ export default function Home() {
               <li className="sticker sticker-aws">
                 <img src="/aws-user-group-leader-700.png" alt="AWS User Group Leader badge" width={606} height={700} />
               </li>
-              <li className="sticker sticker-clouds">
-                <ul role="list" aria-label="Clouds I work on">
-                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos.svg#google-cloud" /></svg>Google Cloud</li>
-                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos.svg#aws" /></svg>AWS</li>
-                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos.svg#azure" /></svg>Azure</li>
-                </ul>
-              </li>
             </ul>
-            <figcaption><strong>Farzan F A</strong> JIFFY.ai, Trivandrum</figcaption>
+            <ul className="clouds" role="list" aria-label="Clouds I work on">
+              <li className="cloud cloud-gcp"><Mark name="Google Cloud" className="cloud-mark" />Google Cloud</li>
+              <li className="cloud cloud-aws"><Mark name="AWS" className="cloud-mark" />AWS</li>
+              <li className="cloud cloud-azure"><Mark name="Azure" className="cloud-mark" />Azure</li>
+            </ul>
           </figure>
         </section>
 
