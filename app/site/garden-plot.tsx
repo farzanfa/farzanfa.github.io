@@ -63,7 +63,7 @@ export function GardenPlot() {
 
   return (
     <section id="playground" className="container garden" aria-labelledby="garden-title">
-      <Sky names={["Go", "Linux", "Git", "Terraform", "Helm", "Grafana"]} />
+      <Sky names={["Go", "Linux", "Git", "Terraform", "Helm", "Grafana", "Istio", "MySQL", "GitLab", "Prometheus"]} />
       <header>
         <h2 id="garden-title">Plant a flower before you go</h2>
         <p className="lead">Click anywhere in the garden. One flower per visitor.</p>

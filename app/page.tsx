@@ -21,6 +21,7 @@ export default function Home() {
           <ul className="sky" aria-hidden="true">
             {["Kubernetes", "Docker", "Terraform", "Grafana", "ArgoCD", "Helm", "GitHub Actions", "Prometheus"].map((n) => <li key={n}><Mark name={n} className="sky-mark" /></li>)}
           </ul>
+          <Sky names={["AWS", "Claude", "EC2", "ChatGPT", "S3", "GitHub", "EKS", "Linux", "ECS", "Go"]} />
           <h1 id="hero-title">Ship fast. <br />Stay up. <br />Sleep well.</h1>
           <p className="lead">I’m Farzan, an <strong>SRE and DevOps engineer</strong> keeping Kubernetes running in production.</p>
           <nav aria-label="Next steps">
@@ -47,7 +48,7 @@ export default function Home() {
         <Pipeline />
 
         <section id="work" className="container work" aria-labelledby="work-title">
-          <Sky names={["Kubernetes", "Terraform", "EKS", "Helm", "Istio", "Ansible"]} />
+          <Sky names={["Kubernetes", "Terraform", "EKS", "Helm", "Istio", "Ansible", "Go", "Gmail", "Grafana", "Rancher"]} />
           <h2 id="work-title">Things I’ve built and run</h2>
           <ul className="cards">
             {builds.slice(0, 7).map((b) => (
@@ -67,7 +68,7 @@ export default function Home() {
         </section>
 
         <section id="experience" className="container experience" aria-labelledby="experience-title">
-          <Sky flip names={["Linux", "Bash", "Rancher", "Go", "MySQL", "Jenkins"]} />
+          <Sky flip names={["Linux", "Bash", "Rancher", "Go", "MySQL", "Jenkins", "Docker", "Kubernetes", "AWS", "Git"]} />
           <h2 id="experience-title">Where I’ve worked</h2>
           <ol>
             {roles.map((r) => (
@@ -90,7 +91,7 @@ export default function Home() {
         </section>
 
         <section id="community" className="container" aria-labelledby="community-title">
-          <Sky names={["AWS", "EC2", "S3", "ECS", "EKS", "Docker"]} />
+          <Sky names={["AWS", "EC2", "S3", "ECS", "EKS", "Docker", "Claude", "ChatGPT", "Google Cloud", "Azure"]} />
           <article className="community">
             <header>
               <h2 id="community-title">I lead the AWS user group in Trivandrum</h2>
@@ -107,7 +108,7 @@ export default function Home() {
         </section>
 
         <section id="skills" className="container skills" aria-labelledby="skills-title">
-          <Sky flip names={["Prometheus", "Grafana", "Flyway", "GitHub", "Bitbucket Pipelines", "Kubernetes"]} />
+          <Sky flip names={["Prometheus", "Grafana", "Flyway", "GitHub", "Bitbucket Pipelines", "Kubernetes", "Claude", "ChatGPT", "Terraform", "Ansible"]} />
           <h2 id="skills-title">My toolkit</h2>
           <ul>
             {skills.map((s) => <li key={s.group}><h3>{s.group}</h3><Tools names={s.tools} /></li>)}

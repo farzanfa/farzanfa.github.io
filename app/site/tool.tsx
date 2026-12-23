@@ -1,5 +1,5 @@
 /* Marks live in public/logos.svg. Tools without one are shown as text only. */
-const marks = new Set(["AWS", "Google Cloud", "Azure", "EC2", "S3", "EKS", "ECS", "Kubernetes", "Docker", "Helm", "Istio", "ArgoCD", "Rancher", "Jenkins", "GitHub Actions", "GitLab CI/CD", "GitLab", "Bitbucket Pipelines", "Terraform", "Ansible", "Flyway", "Grafana", "Prometheus", "Linux", "Bash", "Git", "GitHub", "MySQL", "Go", "Gmail"]);
+const marks = new Set(["AWS", "Google Cloud", "Azure", "EC2", "S3", "EKS", "ECS", "Kubernetes", "Docker", "Helm", "Istio", "ArgoCD", "Rancher", "Jenkins", "GitHub Actions", "GitLab CI/CD", "GitLab", "Bitbucket Pipelines", "Terraform", "Ansible", "Flyway", "Grafana", "Prometheus", "Linux", "Bash", "Git", "GitHub", "MySQL", "Go", "Gmail", "Claude", "ChatGPT"]);
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export function Mark({ name, className }: { name: string; className?: string }) {

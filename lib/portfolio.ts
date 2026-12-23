@@ -106,6 +106,7 @@ export const skills = [
   { group: "Containers", tools: ["Kubernetes", "Docker", "Helm", "Istio", "ArgoCD", "Rancher", "RKE"] },
   { group: "CI/CD and IaC", tools: ["Jenkins", "GitHub Actions", "GitLab CI/CD", "Bitbucket Pipelines", "Terraform", "Ansible", "Flyway"] },
   { group: "Observability", tools: ["Grafana", "Loki", "Prometheus"] },
+  { group: "AI tools", tools: ["Claude", "ChatGPT", "Amazon Bedrock"] },
   { group: "Linux and scripting", tools: ["Linux", "Bash", "Shell scripting", "System tuning"] },
   { group: "Source and data", tools: ["Git", "GitHub", "GitLab", "MySQL"] },
   { group: "Practices", tools: ["Agile", "Microservices", "On-call and incident response", "SLOs and SLIs"] },

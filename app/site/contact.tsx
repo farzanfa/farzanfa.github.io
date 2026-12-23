@@ -18,7 +18,7 @@ export function Contact() {
   };
   return (
     <section id="contact" className="container contact" aria-labelledby="contact-title">
-      <Sky flip names={["Gmail", "GitHub", "Kubernetes", "AWS", "Docker", "Prometheus"]} />
+      <Sky flip names={["Gmail", "GitHub", "Kubernetes", "AWS", "Docker", "Prometheus", "Claude", "Azure", "Google Cloud", "ChatGPT"]} />
       <h2 id="contact-title">Let’s talk</h2>
       <a className="mail" href={`mailto:${links.email}`}>{links.email}</a>
       <nav aria-label="Contact">

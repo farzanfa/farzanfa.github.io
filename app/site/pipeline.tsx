@@ -20,7 +20,7 @@ export function Pipeline() {
 
   return (
     <section id="pipeline" className="container pipeline" aria-labelledby="pipeline-title">
-      <Sky flip names={["Git", "Jenkins", "GitHub Actions", "ArgoCD", "Docker", "GitLab"]} />
+      <Sky flip names={["Git", "Jenkins", "GitHub Actions", "ArgoCD", "Docker", "GitLab", "Bitbucket Pipelines", "Flyway", "GitLab CI/CD", "Bash"]} />
       <h2 id="pipeline-title">From commit to production</h2>
       <article className="panel">
         <menu className="path" role="tablist" aria-label="Delivery stages" onKeyDown={onKey} style={{ "--done": on / (stages.length - 1) } as CSSProperties}>
