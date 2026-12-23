@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { links } from "@/lib/portfolio";
+import { supabase } from "@/lib/supabase";
 import { Mark, Sky } from "./tool";
 
 const PODS = 24;
@@ -12,6 +13,7 @@ const RESTART = 450; // ms a pod takes to come back
 
 type Pod = "up" | "down" | "restarting";
 type Phase = "idle" | "live" | "done";
+const KEY = "garden-planted"; // the garden's own flag, so someone who planted a flower is not counted twice
 
 const fresh = (): Pod[] => Array.from({ length: PODS }, () => "up");
 
@@ -52,6 +54,27 @@ export function Uptime() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
+  // The shared visitor count. It lives in the same table the flower garden used, so the number carries on
+  // from where the garden left it: one row per visitor, added when their first shift ends.
+  const [total, setTotal] = useState<number | null>(null);
+  const [mine, setMine] = useState<number | null>(null);
+  useEffect(() => {
+    supabase.from("flowers").select("id", { count: "exact", head: true }).then(({ count, error }) => { if (!error && count !== null) setTotal(count); });
+  }, []);
+  useEffect(() => {
+    if (phase !== "done" || total === null || localStorage.getItem(KEY) === "true") return;
+    localStorage.setItem(KEY, "true");
+    supabase
+      .from("flowers")
+      .insert({ x: 5 + Math.random() * 90, y: 8 + Math.random() * 84, flower_type: Math.floor(Math.random() * 6), color: "#1e1e1e" })
+      .then(({ error }) => {
+        if (error) { localStorage.removeItem(KEY); return; }
+        setTotal(total + 1);
+        setMine(total + 1);
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
+
   const start = () => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
@@ -82,6 +105,10 @@ export function Uptime() {
           <dt>Uptime</dt><dd>{shown}%</dd>
           <dt>Time left</dt><dd>{left.toFixed(1)}s</dd>
         </dl>
+        <p className="garden-status" role="status">
+          {total !== null && `${total.toLocaleString("en-IN")} ${total === 1 ? "visitor" : "visitors"} so far.`}
+          {mine !== null && ` You are number ${mine.toLocaleString("en-IN")}.`}
+        </p>
       </header>
       <figure className="plot cluster" data-phase={phase} aria-label="A cluster of 24 pods">
         <ol className="pods">
