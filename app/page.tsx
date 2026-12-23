@@ -9,9 +9,9 @@ import { Mark, Tools } from "./site/tool";
 export default function Home() {
   return (
     <>
-      <header className="bar" id="top">
+      <header className="bar">
         <nav className="container" aria-label="Main">
-          <a href="#top" className="wordmark"><img src="/logo.svg" alt="" width={40} height={40} />Farzan F A</a>
+          <a href="#home" className="wordmark"><img src="/logo.svg" alt="" width={40} height={40} />Farzan F A</a>
           <MenuLinks />
         </nav>
       </header>

@@ -30,7 +30,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
         />
       </head>
-      <body><Providers>{children}</Providers></body>
+      <body id="home"><Providers>{children}</Providers></body>
     </html>
   );
 }
