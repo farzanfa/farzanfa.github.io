@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { links } from "@/lib/portfolio";
+import { Sky } from "./tool";
 
 export function Contact() {
   const [done, setDone] = useState(false);
@@ -17,6 +18,7 @@ export function Contact() {
   };
   return (
     <section id="contact" className="container contact" aria-labelledby="contact-title">
+      <Sky flip names={["Gmail", "GitHub", "Kubernetes", "AWS", "Docker", "Prometheus"]} />
       <h2 id="contact-title">Let’s talk</h2>
       <a className="mail" href={`mailto:${links.email}`}>{links.email}</a>
       <nav aria-label="Contact">

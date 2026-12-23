@@ -2,7 +2,7 @@
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { stages } from "@/lib/portfolio";
-import { Mark, Tools } from "./tool";
+import { Mark, Sky, Tools } from "./tool";
 
 export function Pipeline() {
   const [on, setOn] = useState(3);
@@ -20,6 +20,7 @@ export function Pipeline() {
 
   return (
     <section id="pipeline" className="container pipeline" aria-labelledby="pipeline-title">
+      <Sky flip names={["Git", "Jenkins", "GitHub Actions", "ArgoCD", "Docker", "GitLab"]} />
       <h2 id="pipeline-title">From commit to production</h2>
       <article className="panel">
         <menu className="path" role="tablist" aria-label="Delivery stages" onKeyDown={onKey} style={{ "--done": on / (stages.length - 1) } as CSSProperties}>

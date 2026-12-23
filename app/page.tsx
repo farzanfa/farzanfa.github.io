@@ -4,7 +4,7 @@ import { Contact } from "./site/contact";
 import { GardenPlot } from "./site/garden-plot";
 import { MenuLinks } from "./site/menu";
 import { Pipeline } from "./site/pipeline";
-import { Mark, Tools } from "./site/tool";
+import { Mark, Sky, Tools } from "./site/tool";
 
 export default function Home() {
   return (
@@ -47,6 +47,7 @@ export default function Home() {
         <Pipeline />
 
         <section id="work" className="container work" aria-labelledby="work-title">
+          <Sky names={["Kubernetes", "Terraform", "EKS", "Helm", "Istio", "Ansible"]} />
           <h2 id="work-title">Things I’ve built and run</h2>
           <ul className="cards">
             {builds.slice(0, 7).map((b) => (
@@ -66,6 +67,7 @@ export default function Home() {
         </section>
 
         <section id="experience" className="container experience" aria-labelledby="experience-title">
+          <Sky flip names={["Linux", "Bash", "Rancher", "Go", "MySQL", "Jenkins"]} />
           <h2 id="experience-title">Where I’ve worked</h2>
           <ol>
             {roles.map((r) => (
@@ -88,6 +90,7 @@ export default function Home() {
         </section>
 
         <section id="community" className="container" aria-labelledby="community-title">
+          <Sky names={["AWS", "EC2", "S3", "ECS", "EKS", "Docker"]} />
           <article className="community">
             <header>
               <h2 id="community-title">I lead the AWS user group in Trivandrum</h2>
@@ -104,6 +107,7 @@ export default function Home() {
         </section>
 
         <section id="skills" className="container skills" aria-labelledby="skills-title">
+          <Sky flip names={["Prometheus", "Grafana", "Flyway", "GitHub", "Bitbucket Pipelines", "Kubernetes"]} />
           <h2 id="skills-title">My toolkit</h2>
           <ul>
             {skills.map((s) => <li key={s.group}><h3>{s.group}</h3><Tools names={s.tools} /></li>)}

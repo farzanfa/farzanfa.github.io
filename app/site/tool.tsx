@@ -14,3 +14,12 @@ export function Tools({ names }: { names: string[] }) {
     </ul>
   );
 }
+
+/* Faint tool marks drifting behind a section. Decoration only. */
+export function Sky({ names, flip }: { names: string[]; flip?: boolean }) {
+  return (
+    <ul className={flip ? "sky far far-b" : "sky far"} aria-hidden="true">
+      {names.map((n) => <li key={n}><Mark name={n} className="sky-mark" /></li>)}
+    </ul>
+  );
+}

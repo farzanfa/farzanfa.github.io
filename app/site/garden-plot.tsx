@@ -3,6 +3,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { supabase } from "@/lib/supabase";
+import { Sky } from "./tool";
 
 type Flower = { id: number; x: number; y: number; flower_type: number };
 const KEY = "garden-planted";
@@ -62,6 +63,7 @@ export function GardenPlot() {
 
   return (
     <section id="playground" className="container garden" aria-labelledby="garden-title">
+      <Sky names={["Go", "Linux", "Git", "Terraform", "Helm", "Grafana"]} />
       <header>
         <h2 id="garden-title">Plant a flower before you go</h2>
         <p className="lead">Click anywhere in the garden. One flower per visitor.</p>

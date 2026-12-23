@@ -99,6 +99,33 @@ main [data-variant="primary"], main [data-variant="primary"] * { color: var(--co
 .sky li:nth-child(7) { --fx: 0.46; --fy: 0.36; --s: var(--space-lg); --beat: calc(var(--dur-float) * 1.3); --wait: -1.5s; }
 .sky li:nth-child(8) { --fx: 0.02; --fy: 0.9; --s: var(--space-lg); --beat: calc(var(--dur-float) * 2); --wait: -3.5s; }
 @keyframes sticker { from { transform: translate(-50%, -50%) rotate(0deg) scale(1.08); } }
+/* far: the same drifting marks in the side gutters of every other section */
+main > section { position: relative; isolation: isolate; }
+.sky.far { display: block; margin: 0; padding: 0; }
+.sky.far li { display: block; min-height: 0; padding: 0; background: none; box-shadow: none; }
+.sky.far li:nth-child(1) { --fx: -0.05; --fy: 0.1; --s: var(--space-2xl); --beat: calc(var(--dur-float) * 1.6); --wait: -1s; }
+.sky.far li:nth-child(2) { --fx: 1.045; --fy: 0.3; --s: var(--space-xl); --beat: calc(var(--dur-float) * 1.9); --wait: -3s; }
+.sky.far li:nth-child(3) { --fx: -0.04; --fy: 0.62; --s: var(--space-xl); --beat: calc(var(--dur-float) * 1.4); --wait: -2s; }
+.sky.far li:nth-child(4) { --fx: 1.05; --fy: 0.82; --s: var(--space-2xl); --beat: calc(var(--dur-float) * 1.7); --wait: -4s; }
+.sky.far li:nth-child(5) { --fx: 0.62; --fy: -0.04; --s: var(--space-lg); --beat: calc(var(--dur-float) * 1.5); --wait: -0.5s; }
+.sky.far li:nth-child(6) { --fx: 0.3; --fy: 1.05; --s: var(--space-xl); --beat: calc(var(--dur-float) * 1.8); --wait: -2.5s; }
+.far-b li:nth-child(1) { --fx: 1.05; --fy: 0.06; }
+.far-b li:nth-child(2) { --fx: -0.045; --fy: 0.34; }
+.far-b li:nth-child(3) { --fx: 1.04; --fy: 0.56; }
+.far-b li:nth-child(4) { --fx: -0.05; --fy: 0.86; }
+.far-b li:nth-child(5) { --fx: 0.8; --fy: -0.05; }
+.far-b li:nth-child(6) { --fx: 0.7; --fy: 1.05; }
+/* no side gutters below the container width: the marks move into the gaps above and below each section */
+@media (max-width: 84rem) {
+  .sky.far li:nth-child(2), .sky.far li:nth-child(3) { display: none; }
+  .sky.far li { --s: var(--space-xl); }
+  .sky.far li:nth-child(1), .sky.far li:nth-child(5) { top: calc(var(--s) * -1.3); }
+  .sky.far li:nth-child(4), .sky.far li:nth-child(6) { top: auto; bottom: calc(var(--s) * -1.3); }
+  .sky.far li:nth-child(1) { --fx: 0.94; } .sky.far li:nth-child(5) { --fx: 0.66; }
+  .sky.far li:nth-child(4) { --fx: 0.06; } .sky.far li:nth-child(6) { --fx: 0.4; }
+  .far-b li:nth-child(1) { --fx: 0.78; } .far-b li:nth-child(5) { --fx: 0.97; }
+  .far-b li:nth-child(4) { --fx: 0.2; } .far-b li:nth-child(6) { --fx: 0.52; }
+}
 @media (prefers-reduced-motion: reduce) { .sticker, .cloud, .sky li { animation: none; } }
 
 /* tools */
