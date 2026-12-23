@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /* What animates in on scroll, and how. Order matters: the first match wins. */
 const plan: [string, string][] = [
-  ["main > section > h2, .mail", "wipe"],
+  ["main > section > h2, .pin > h2, .mail", "wipe"],
   [".cards > li", "tilt"],
   [".more li, .garden > header", "left"],
   [".experience > ol > li", "right"],
