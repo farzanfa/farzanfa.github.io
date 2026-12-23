@@ -12,7 +12,7 @@ export function StructuredData() {
     image: `${site.url}/farzanfa.jpeg`,
     email: `mailto:${links.email}`,
     jobTitle: now?.role ?? site.roles[0],
-    description: site.description,
+    description: site.summary,
     worksFor: now && { "@type": "Organization", name: now.company },
     address: { "@type": "PostalAddress", addressLocality: site.place.city, addressRegion: site.place.region, addressCountry: site.place.country },
     sameAs: [links.linkedin, links.github],

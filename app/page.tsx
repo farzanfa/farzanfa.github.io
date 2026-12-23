@@ -98,8 +98,8 @@ export default function Home() {
           <Sky names={["AWS", "EC2", "S3", "ECS", "EKS", "Docker", "Claude", "ChatGPT", "Google Cloud", "Azure"]} />
           <article className="community">
             <header>
-              <h2 id="community-title">I lead the AWS user group in Trivandrum</h2>
-              <p className="lead">I run meetups, talks and hands-on workshops, and I’m an AWS Community Builder. If you build with AWS in Kerala, come say hi.</p>
+              <h2 id="community-title">I lead the AWS User Group in Trivandrum</h2>
+              <p className="lead">We restarted the group in 2026 and passed 500 members within two meetups. I run a meetup every month with AWS and industry speakers, and the latest drew 200+ registrations. I’m also an AWS Community Builder.</p>
               <a className="group-link" href={links.userGroup} target="_blank" rel="noopener noreferrer">Visit awsugtrivandrum.in</a>
             </header>
             <img src="/aws-user-group-leader-700.png" alt="AWS User Group Leader badge" width={606} height={700} />
@@ -136,7 +136,7 @@ export default function Home() {
             <Button label="Email me about your project" variant="primary" size="lg" href={`mailto:${links.email}`} />
           </article>
           <article className="faq">
-            <h3>Quick answers</h3>
+            <h3>Ask me before you hire me</h3>
             {faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </article>
         </section>

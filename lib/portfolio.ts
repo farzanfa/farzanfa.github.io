@@ -20,7 +20,10 @@ export const builds: Build[] = [
   { title: "Jenkins and Flyway releases", year: "2024", tools: ["Jenkins", "Flyway"], detail: "Database migrations automated in the release pipeline." },
   { title: "Docker microservice templates", tools: ["Docker"], detail: "Containers for dev, staging and production." },
   { title: "Rancher cluster management", tools: ["Rancher"], detail: "Kubernetes clusters on Rancher and RKE." },
-  { title: "ArgoCD GitOps workflow", tools: ["ArgoCD"], detail: "Clusters kept in line with Git." },
+  { title: "ArgoCD GitOps workflow", tools: ["ArgoCD"], detail: "Deployments across several environments, kept in line with Git." },
+  { title: "Release approval gate", year: "2026", tools: ["Jenkins"], detail: "A Change Advisory Board check before anything moves from UAT to production." },
+  { title: "Jenkins upgrade to Java 21", year: "2026", tools: ["Jenkins"], detail: "From 2.426.3 to 2.541.3, staged and rehearsed on a cloned environment first." },
+  { title: "API origin lockdown", year: "2026", tools: ["AWS"], detail: "API Gateway behind CloudFront and AWS WAF, with secrets rotated automatically." },
 ];
 
 export type Stage = { name: string; title: string; detail: string; tools: string[] };
@@ -47,22 +50,30 @@ export type Role = {
 
 export const roles: Role[] = [
   {
-    company: "JIFFY.ai", role: "Site Reliability Engineer", place: "Trivandrum, India",
+    company: "JIFFY.ai", role: "Site Reliability Engineer", place: "Bangalore, India",
     period: "Mar 2026 to now", start: [2026, 3],
     notes: [
-      "Owning reliability for production services: SLOs, on-call response and incident response.",
-      "Tightening release safety with deeper CI/CD guards and progressive delivery.",
+      "Own CI/CD and environment promotion for the multi-tenant Apex platform on Amazon EKS, with Istio, Helm and ArgoCD GitOps.",
+      "Set up a Change Advisory Board approval gate for UAT to production releases, adding governance to enterprise customer deployments.",
+      "Upgraded Jenkins from 2.426.3 to 2.541.3 on Java 21 through a staged rollout rehearsed on a cloned environment, including SSO recovery.",
+      "Lead root-cause analysis of production incidents with OpenSearch logs and Temporal workflow history: worker OOM kills, retry amplification behind two-minute HTTP 500s, and silent bulk-load rejections.",
+      "Resolved an HTTP 414 outage caused by large JSON payloads in URLs, with an Nginx fix and a follow-up architectural change.",
+      "Secured API origins by putting CloudFront and an AWS WAF check in front of API Gateway, with Secrets Manager rotation.",
+      "Ran a Datadog observability proof of concept and delivered the cost and feasibility report for the APM decision.",
+      "Took over QA tooling and test automation, including a K6 API regression pipeline in Jenkins, and turned handover sessions into structured operational documentation.",
+      "Proposed multipart S3 copy with Temporal background jobs to remove a 5 GiB file-copy bottleneck.",
     ],
   },
   {
     company: "Nubinix Technologies", role: "DevOps Engineer", place: "Kochi, India",
     period: "May 2025 to Feb 2026", start: [2025, 5], end: [2026, 2],
     notes: [
-      "Led EKS cluster upgrades, including production, with zero or minimal downtime through careful planning and backup strategies.",
-      "Managed and optimized Kubernetes workloads on Amazon EKS, with an Istio service mesh for secure service-to-service traffic.",
-      "Built an AWS Transcribe and Go integration for real-time speech-to-text in client applications.",
+      "Upgraded EKS clusters, including production, with minimal downtime using canary rollouts and backup strategies.",
+      "Managed production and staging workloads on Amazon EKS, with an Istio service mesh for secure service-to-service traffic.",
+      "Managed cluster capacity with Karpenter and Cluster Autoscaler, for efficient resource use and stable workloads.",
       "Provisioned AWS infrastructure with Terraform, enforcing security best practices end to end.",
-      "Designed and tuned GitHub Actions pipelines for microservices: faster builds, more reliable deploys.",
+      "Ran ArgoCD GitOps deployments across several environments and built GitHub Actions pipelines for microservices: faster builds, more reliable deploys.",
+      "Built an AWS Transcribe and Go integration for real-time speech-to-text in client applications.",
     ],
   },
   {
@@ -71,21 +82,16 @@ export const roles: Role[] = [
     notes: ["Co-founded a media venture, and oversaw infra, automation and operations alongside engineering work."],
   },
   {
-    company: "Feathersoft Info Solutions", role: "Linux DevOps Engineer", place: "Kochi, India",
-    period: "May 2023 to Oct 2024", start: [2023, 5], end: [2024, 10],
+    company: "Feathersoft Info Solutions", role: "Linux Support Engineer L1", place: "Kochi, India",
+    period: "Mar 2023 to Oct 2024", start: [2023, 3], end: [2024, 10],
     notes: [
-      "Orchestrated containerized microservices with Docker and Kubernetes across dev, staging and production.",
-      "Designed Jenkins pipelines with Flyway for automated, version-controlled database migrations.",
-      "Stood up Grafana and Loki for monitoring and logging: proactive issue detection and faster MTTR.",
-      "Resolved networking, container and orchestration issues across environments, and improved uptime.",
-      "Linux administration: patching, upgrades, performance tuning and capacity monitoring.",
-      "Led R&D on emerging DevOps tooling, feeding wins back into pipelines.",
+      "Designed Jenkins pipelines with Flyway for automated, version-controlled database schema migrations.",
+      "Managed containerized microservices with Docker and Kubernetes across dev, staging and production.",
+      "Deployed and maintained Grafana and Loki for monitoring and logging: proactive issue detection and system visibility.",
+      "Troubleshot production and staging issues across networking, Docker and Kubernetes.",
+      "Linux administration: patching, upgrades and performance tuning.",
+      "Started as a trainee from March to May 2023, on Linux fundamentals, ticketing and on-call practices.",
     ],
-  },
-  {
-    company: "Feathersoft Info Solutions", role: "Support Engineer Trainee", place: "Kochi, India",
-    period: "Mar 2023 to May 2023", start: [2023, 3], end: [2023, 5],
-    notes: ["Trained on Linux fundamentals, ticketing workflows and on-call practices."],
   },
   {
     company: "EA SPORTS", role: "Data Reviewer", place: "Remote",
@@ -102,18 +108,19 @@ export const community = [
 ];
 
 export const skills = [
-  { group: "Cloud", tools: ["AWS", "Google Cloud", "Azure", "EC2", "S3", "EKS", "ECS", "IAM", "VPC", "ELB, ALB and NLB", "Auto Scaling"] },
-  { group: "Containers", tools: ["Kubernetes", "Docker", "Helm", "Istio", "ArgoCD", "Rancher", "RKE"] },
-  { group: "CI/CD and IaC", tools: ["Jenkins", "GitHub Actions", "GitLab CI/CD", "Bitbucket Pipelines", "Terraform", "Ansible", "Flyway"] },
-  { group: "Observability", tools: ["Grafana", "Loki", "Prometheus"] },
+  { group: "Cloud", tools: ["AWS", "Google Cloud", "Azure", "EKS", "ECR", "EC2", "ECS", "Lambda", "S3", "VPC", "IAM", "ALB and NLB", "Auto Scaling", "CloudFront", "API Gateway", "WAF", "Secrets Manager"] },
+  { group: "Kubernetes and platform", tools: ["Kubernetes", "Docker", "Helm", "Istio", "Karpenter", "Cluster Autoscaler", "Rancher", "EKS cluster upgrades", "Multi-tenant platforms", "Capacity management"] },
+  { group: "CI/CD and GitOps", tools: ["ArgoCD", "Jenkins", "GitHub Actions", "GitLab CI/CD", "Bitbucket Pipelines", "Flyway", "Git", "Canary rollouts", "Environment promotion", "Release management"] },
+  { group: "Infrastructure as code", tools: ["Terraform", "Ansible", "Helm charts", "Bash", "Shell scripting", "Groovy"] },
+  { group: "Observability and reliability", tools: ["Prometheus", "Grafana", "Loki", "OpenSearch", "CloudWatch", "Datadog", "Alerting", "Incident response", "Root-cause analysis", "Runbooks", "SLOs and SLIs"] },
+  { group: "Security and governance", tools: ["AWS WAF", "Secret rotation", "SSO with Keycloak and Azure AD", "Access controls", "Change approval"] },
+  { group: "Linux, networking and data", tools: ["Linux", "Nginx", "Load balancing", "PostgreSQL", "MySQL", "MongoDB Atlas", "Snowflake", "EdgeDB", "Temporal", "K6"] },
   { group: "AI tools", tools: ["Claude", "ChatGPT", "Amazon Bedrock"] },
-  { group: "Linux and scripting", tools: ["Linux", "Bash", "Shell scripting", "System tuning"] },
-  { group: "Source and data", tools: ["Git", "GitHub", "GitLab", "MySQL"] },
-  { group: "Practices", tools: ["Agile", "Microservices", "On-call and incident response", "SLOs and SLIs"] },
+  { group: "Source and practices", tools: ["GitHub", "GitLab", "Agile", "Microservices", "On-call"] },
 ];
 
 export const learning = [
-  "BTech in Computer Science, Toc H Institute of Science & Technology, 2017 to 2022",
+  "BTech in Computer Science and Engineering, Toc H Institute of Science and Technology, 2017 to 2022",
   "DevOps, Cloud, and Agile Foundations Specialization",
   "Kubernetes for the Absolute Beginners",
   "Technical Support Fundamentals",
@@ -125,13 +132,15 @@ export const site = {
   name: "Farzan F A",
   title: "Farzan F A | SRE, DevOps and Platform Engineer for hire",
   description:
-    "Farzan F A is a Site Reliability, DevOps and platform engineer in Trivandrum, India, open to full-time roles, contract work and consulting. Kubernetes and Amazon EKS, AWS, Terraform, CI/CD and observability.",
+    "Farzan F A is a Site Reliability, DevOps and platform engineer in Bangalore, India, with 3+ years on AWS, Kubernetes and CI/CD. Open to full-time roles, contract work and consulting.",
+  summary:
+    "DevOps and platform engineer with 3+ years across AWS, Kubernetes, Linux and CI/CD. Runs production Amazon EKS clusters with 30+ nodes and 80+ services behind Istio, provisions infrastructure as code with Terraform, and builds the Jenkins, GitHub Actions and ArgoCD GitOps pipelines that engineering teams ship through. Takes incidents from troubleshooting through root-cause analysis to long-term fixes. Lead Organizer of AWS User Group Trivandrum.",
   roles: ["Site Reliability Engineer", "DevOps Engineer", "Platform Engineer"],
-  place: { city: "Thiruvananthapuram", region: "Kerala", country: "IN" },
+  place: { city: "Bengaluru", region: "Karnataka", country: "IN" },
   keywords: [
     "Farzan F A", "Site Reliability Engineer", "SRE", "DevOps Engineer", "Platform Engineer", "DevOps consultant", "SRE consultant",
-    "Kubernetes consultant", "contract DevOps engineer", "freelance DevOps engineer", "Amazon EKS", "AWS", "Terraform", "CI/CD",
-    "observability", "Trivandrum", "Kerala", "India",
+    "Kubernetes consultant", "contract DevOps engineer", "freelance DevOps engineer", "Amazon EKS", "AWS", "Terraform", "ArgoCD", "CI/CD",
+    "observability", "incident response", "Bangalore", "Bengaluru", "Kerala", "India",
   ],
 };
 
@@ -144,17 +153,44 @@ export const offers = [
 
 /* What I take on, each one something I have already done in the roles above. */
 export const services = [
-  "Kubernetes and Amazon EKS: cluster upgrades in production, workload tuning and Istio service mesh",
-  "CI/CD pipelines with GitHub Actions, Jenkins, GitLab and Argo CD",
+  "Kubernetes and Amazon EKS: production cluster upgrades, Istio service mesh, capacity with Karpenter",
+  "CI/CD and GitOps with Jenkins, GitHub Actions and ArgoCD, from commit to production release",
   "AWS infrastructure as code with Terraform, with security built in",
-  "Monitoring and logging with Grafana, Prometheus and Loki",
-  "SLOs, on-call and incident response",
-  "Docker containers and Linux administration",
+  "Monitoring and logging with Prometheus, Grafana, Loki, OpenSearch and CloudWatch",
+  "Incident response and root-cause analysis, through to the long-term fix",
+  "Release governance: approval gates, environment promotion and runbooks",
+  "Edge and API security with CloudFront, AWS WAF and secret rotation",
+  "Linux administration, Nginx and Docker",
 ];
 
+/* Questions people ask before hiring, answered the way I would across a table. */
 export const faq = [
-  { q: "What does Farzan F A do?", a: "I am a Site Reliability Engineer at JIFFY.ai. I keep production systems reliable and make shipping software safer and faster, mostly on Kubernetes and AWS." },
-  { q: "Are you available for contract or consulting work?", a: "Yes. I take on SRE, DevOps and platform engineering work as contract projects and consulting, and I am open to hearing about full-time roles. Email hello@farzanfa.com with what you need." },
-  { q: "Which tools and clouds do you work with?", a: "AWS first, along with Google Cloud and Azure. Kubernetes, Amazon EKS, Docker, Helm, Istio, Argo CD, Terraform, Ansible, GitHub Actions, Jenkins, GitLab, Grafana, Prometheus and Loki. I also build with AI tools such as Claude, ChatGPT and Amazon Bedrock." },
-  { q: "Where are you based?", a: "Trivandrum, Kerala, India, on Indian Standard Time (UTC+05:30). I lead the AWS User Group in Trivandrum and I am an AWS Community Builder." },
+  {
+    q: "What do you actually do all day?",
+    a: "I stand between a developer pressing merge and a customer noticing anything. At JIFFY.ai that means owning CI/CD and releases for a multi-tenant platform on Amazon EKS, and being the person who opens the logs when something goes sideways. Over 3+ years I have run production clusters with 30+ nodes and 80+ services behind Istio. If I do the job well, nobody notices I was there.",
+  },
+  {
+    q: "What is the strangest outage you have fixed?",
+    a: "An HTTP 414, which is a server politely saying the web address is too long. Someone was sending large JSON payloads inside the URL. An Nginx fix stopped the bleeding, and a follow-up architectural change made sure it could not come back. Another favourite: two-minute HTTP 500s that turned out to be retries piling onto retries. I traced it through OpenSearch logs and Temporal workflow history, then recommended timeout budgets, retry policies and fail-fast validation, so one slow call can no longer take the rest down with it.",
+  },
+  {
+    q: "Can I hire you for a contract or a consulting job?",
+    a: "Yes. The work that suits a contract best has a clear finish line: upgrade the EKS clusters without downtime, rebuild the pipeline that everyone is afraid to touch, move hand-built AWS into Terraform, put a proper approval gate in front of production. For consulting I look at how you ship and run software, then hand you a short list in the order I would fix it. I am also open to full-time SRE, DevOps and platform roles. Write to hello@farzanfa.com and tell me what hurts.",
+  },
+  {
+    q: "What happens in the first two weeks if you join?",
+    a: "I read before I touch. The pipelines, the last few incident reports and the dashboards tell me where the real risk lives. Then I pick one thing that pages people at night and make it boring. When I took over QA tooling and test automation at JIFFY.ai, I turned the handover calls into written documentation, so the next person would not need a call at all.",
+  },
+  {
+    q: "Which tools and clouds are you fluent in?",
+    a: "AWS is home: EKS, ECS, Lambda, S3, CloudFront, API Gateway, WAF and the rest of the alphabet. On top of that Kubernetes, Helm, Istio, Karpenter, Terraform, ArgoCD, Jenkins, GitHub Actions, Prometheus, Grafana, Loki and OpenSearch. I also work with Google Cloud and Azure, and I use Claude, ChatGPT and Amazon Bedrock to move faster. Tools change, so I care more about the habits underneath: everything in Git, nothing done by hand twice.",
+  },
+  {
+    q: "Where are you, and who do you hang out with?",
+    a: "Bangalore, India, on Indian Standard Time (UTC+05:30). My community is in Kerala, where I am Lead Organizer of AWS User Group Trivandrum. We restarted the group in 2026, passed 500 members within two meetups, and the latest meetup drew 200+ registrations. Before that I co-founded EdgyHack, a hackathon community for students.",
+  },
+  {
+    q: "Why does your headline say sleep well?",
+    a: "Because that is the real product. Fast shipping is easy if you do not mind being woken at 3 am, and staying up is easy if you never ship. Doing both, with alerts that mean something and releases that can be rolled back, is the job. A team that sleeps well is the proof it worked.",
+  },
 ];
