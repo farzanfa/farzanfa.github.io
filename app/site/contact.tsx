@@ -23,7 +23,6 @@ export function Contact() {
         <Button label={done ? "Copied" : "Copy email"} variant="primary" size="lg" onClick={copy} />
         <Button label="LinkedIn" size="lg" href={links.linkedin} />
         <Button label="GitHub" size="lg" href={links.github} />
-        <Button label={links.phoneLabel} size="lg" href={`tel:${links.phone}`} />
       </nav>
       <p>Based in Trivandrum, Kerala, India (IST, UTC+05:30). I usually reply within 24 hours.</p>
     </section>

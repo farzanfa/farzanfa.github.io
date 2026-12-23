@@ -2,8 +2,6 @@
 
 export const links = {
   email: "hello@farzanfa.com",
-  phone: "+918714817223",
-  phoneLabel: "+91 8714 817 223",
   linkedin: "https://www.linkedin.com/in/farzanfa",
   github: "https://github.com/farzanfa",
   userGroup: "https://awsugtrivandrum.in",
