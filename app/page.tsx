@@ -147,11 +147,6 @@ export default function Home() {
 
       <footer className="container close">
         <p>© 2026 Farzan F A. Made in Trivandrum with chai and curiosity.</p>
-        <p>
-          Built with <a href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a> on{" "}
-          <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>. First version inspired by{" "}
-          <a href="https://yanliuportfolio.vercel.app" target="_blank" rel="noopener noreferrer">Yan Liu</a>.
-        </p>
       </footer>
     </>
   );
