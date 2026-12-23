@@ -1,15 +1,17 @@
 import { Button } from "@astryxdesign/core/Button";
-import { builds, community, learning, links, roles, skills } from "@/lib/portfolio";
+import { builds, community, faq, learning, links, offers, roles, services, skills } from "@/lib/portfolio";
 import { Contact } from "./site/contact";
 import { GardenPlot } from "./site/garden-plot";
 import { MenuLinks } from "./site/menu";
 import { Motion } from "./site/motion";
 import { Pipeline } from "./site/pipeline";
+import { StructuredData } from "./site/structured-data";
 import { Mark, Sky, Tools } from "./site/tool";
 
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <Motion />
       <header className="bar">
         <nav className="container" aria-label="Main">
@@ -25,7 +27,7 @@ export default function Home() {
           </ul>
           <Sky names={["AWS", "Claude", "EC2", "ChatGPT", "S3", "GitHub", "EKS", "Linux", "ECS", "Go"]} />
           <h1 id="hero-title">Ship fast. <br />Stay up. <br />Sleep well.</h1>
-          <p className="lead">I’m Farzan, an <strong>SRE and DevOps engineer</strong> keeping Kubernetes running in production.</p>
+          <p className="lead">I’m Farzan, an <strong>SRE, DevOps and platform engineer</strong> keeping Kubernetes running in production.</p>
           <nav aria-label="Next steps">
             <Button label="Email me" variant="primary" size="lg" href={`mailto:${links.email}`} />
             <Button label="See my work" size="lg" href="#work" />
@@ -119,6 +121,24 @@ export default function Home() {
               <ul className="learning">{learning.map((l) => <li key={l}>{l}</li>)}</ul>
             </li>
           </ul>
+        </section>
+
+        <section id="hire" className="container hire" aria-labelledby="hire-title">
+          <Sky names={["Kubernetes", "AWS", "Terraform", "EKS", "GitHub Actions", "Grafana", "Docker", "ArgoCD", "Prometheus", "Linux"]} />
+          <h2 id="hire-title">Hire me for SRE, DevOps and platform engineering</h2>
+          <p className="lead">I’m open to full-time roles, contract projects and consulting. Tell me what is slow, fragile or keeping you up at night.</p>
+          <ul className="offers">
+            {offers.map((o) => <li key={o.name}><h3>{o.name}</h3><p>{o.detail}</p></li>)}
+          </ul>
+          <article className="take">
+            <h3>What I can take on</h3>
+            <ul>{services.map((s) => <li key={s}>{s}</li>)}</ul>
+            <Button label="Email me about your project" variant="primary" size="lg" href={`mailto:${links.email}`} />
+          </article>
+          <article className="faq">
+            <h3>Quick answers</h3>
+            {faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          </article>
         </section>
 
         <GardenPlot />

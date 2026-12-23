@@ -118,3 +118,43 @@ export const learning = [
   "Kubernetes for the Absolute Beginners",
   "Technical Support Fundamentals",
 ];
+
+/* Search and sharing. One source for the page title, the meta tags, the structured data and /llms.txt. */
+export const site = {
+  url: "https://farzanfa.com",
+  name: "Farzan F A",
+  title: "Farzan F A | SRE, DevOps and Platform Engineer for hire",
+  description:
+    "Farzan F A is a Site Reliability, DevOps and platform engineer in Trivandrum, India, open to full-time roles, contract work and consulting. Kubernetes and Amazon EKS, AWS, Terraform, CI/CD and observability.",
+  roles: ["Site Reliability Engineer", "DevOps Engineer", "Platform Engineer"],
+  place: { city: "Thiruvananthapuram", region: "Kerala", country: "IN" },
+  keywords: [
+    "Farzan F A", "Site Reliability Engineer", "SRE", "DevOps Engineer", "Platform Engineer", "DevOps consultant", "SRE consultant",
+    "Kubernetes consultant", "contract DevOps engineer", "freelance DevOps engineer", "Amazon EKS", "AWS", "Terraform", "CI/CD",
+    "observability", "Trivandrum", "Kerala", "India",
+  ],
+};
+
+/* How people can work with me. */
+export const offers = [
+  { name: "Full-time roles", detail: "SRE, DevOps and platform engineering roles where I own reliability and delivery for production systems." },
+  { name: "Contract projects", detail: "A fixed piece of work with a clear finish: a cluster upgrade, a pipeline rebuild, a move to infrastructure as code." },
+  { name: "Consulting", detail: "A review of how you ship and run software, with a short list of what to fix first and help fixing it." },
+];
+
+/* What I take on, each one something I have already done in the roles above. */
+export const services = [
+  "Kubernetes and Amazon EKS: cluster upgrades in production, workload tuning and Istio service mesh",
+  "CI/CD pipelines with GitHub Actions, Jenkins, GitLab and Argo CD",
+  "AWS infrastructure as code with Terraform, with security built in",
+  "Monitoring and logging with Grafana, Prometheus and Loki",
+  "SLOs, on-call and incident response",
+  "Docker containers and Linux administration",
+];
+
+export const faq = [
+  { q: "What does Farzan F A do?", a: "I am a Site Reliability Engineer at JIFFY.ai. I keep production systems reliable and make shipping software safer and faster, mostly on Kubernetes and AWS." },
+  { q: "Are you available for contract or consulting work?", a: "Yes. I take on SRE, DevOps and platform engineering work as contract projects and consulting, and I am open to hearing about full-time roles. Email hello@farzanfa.com with what you need." },
+  { q: "Which tools and clouds do you work with?", a: "AWS first, along with Google Cloud and Azure. Kubernetes, Amazon EKS, Docker, Helm, Istio, Argo CD, Terraform, Ansible, GitHub Actions, Jenkins, GitLab, Grafana, Prometheus and Loki. I also build with AI tools such as Claude, ChatGPT and Amazon Bedrock." },
+  { q: "Where are you based?", a: "Trivandrum, Kerala, India, on Indian Standard Time (UTC+05:30). I lead the AWS User Group in Trivandrum and I am an AWS Community Builder." },
+];

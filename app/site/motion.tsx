@@ -10,7 +10,8 @@ const plan: [string, string][] = [
   [".experience > ol > li", "right"],
   [".community, .plot", "zoom"],
   [".path li, .skills .tools li", "pop"],
-  [".panel, .skills > ul:not(.sky) > li, .contact nav, .contact > p", "rise"],
+  [".offers > li", "tilt"],
+  [".panel, .take, .faq details, .hire > .lead, .skills > ul:not(.sky) > li, .contact nav, .contact > p", "rise"],
 ];
 
 /* Scroll motion for the whole page. Without scripting, or with reduced motion, nothing here runs

@@ -4,11 +4,22 @@ import "@astryxdesign/core/astryx.css";
 import "./theme/graphite.css";
 import "./site.css";
 import { Providers } from "./site/providers";
+import { site } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
-  title: "Farzan F A, Site Reliability Engineer",
-  description:
-    "I think, then I build. Site Reliability Engineer with 2+ years of DevOps experience across AWS, Kubernetes, and CI/CD.",
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  keywords: site.keywords,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  openGraph: {
+    type: "profile", url: "/", siteName: site.name, title: site.title, description: site.description, locale: "en_IN",
+    firstName: "Farzan", lastName: "F A", username: "farzanfa",
+  },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
   icons: {
     icon: "/favicon.svg",
   },
