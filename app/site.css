@@ -281,6 +281,7 @@ main > section { position: relative; isolation: isolate; }
 .nodes [data-kind="1"] { --tone: 55%; } .nodes [data-kind="2"] { --tone: 70%; } .nodes [data-kind="3"] { --tone: 25%; } .nodes [data-kind="4"] { --tone: 85%; } .nodes [data-kind="5"] { --tone: 12%; }
 .nodes [data-mine] { position: relative; z-index: 1; background: color-mix(in oklab, var(--color-success), var(--color-ink) 45%); box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px color-mix(in oklab, var(--color-success), var(--color-ink) 45%); animation: land var(--dur-reveal) var(--ease-out); }
 @keyframes land { from { transform: scale(6); opacity: 0; } }
+.pod-name { max-width: 20rem; margin-bottom: var(--space-md); }
 .term { margin-top: var(--space-md); padding: var(--space-md); border-radius: var(--space-sm); background: var(--color-paper-2); color: var(--color-ink-2); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .plot img { position: absolute; width: 16px; height: auto; transform: translate(-50%, -50%); pointer-events: none; }
 

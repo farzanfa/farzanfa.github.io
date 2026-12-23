@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
+import { TextInput } from "@astryxdesign/core/TextInput";
 import { supabase } from "@/lib/supabase";
 import { Sky } from "./tool";
 
@@ -9,6 +10,11 @@ type Pod = { id: number; flower_type: number };
 const KEY = "garden-planted"; // the garden's own flag: one entry per visitor, flower then or pod now
 const SHOWN = 1000;
 const PER_NODE = 50;
+const NAME_KEY = "pod-name";
+
+/* A visitor's name as a pod name: lower case letters, digits and dashes, 16 at most. Nothing else gets through. */
+const slug = (name: string) =>
+  name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 16).replace(/-+$/, "");
 
 /* The visitors' cluster. Every visitor deploys one pod, in the same Supabase table the flower garden used,
    so the count carries on from the flowers. The newest 1,000 are drawn, newest first, 50 to a node. */
@@ -20,10 +26,13 @@ export function Cluster() {
   const [busy, setBusy] = useState(false);
   const [mine, setMine] = useState<number | null>(null);
   const [lines, setLines] = useState<string[]>([]);
+  const [name, setName] = useState("");
+  const [saved, setSaved] = useState("");
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
     setDeployed(localStorage.getItem(KEY) === "true");
+    setSaved(localStorage.getItem(NAME_KEY) ?? "");
     supabase
       .from("flowers")
       .select("id, flower_type", { count: "exact" })
@@ -40,27 +49,36 @@ export function Cluster() {
   const deploy = async () => {
     if (deployed || busy || state !== "ready") return;
     setBusy(true);
-    const name = `visitor-${total + 1}`;
-    setLines([`$ kubectl run ${name} --image=hello`]);
-    const { data, error } = await supabase
-      .from("flowers")
-      .insert({ x: 5 + Math.random() * 90, y: 8 + Math.random() * 84, flower_type: Math.floor(Math.random() * 6), color: "#1e1e1e" })
-      .select("id, flower_type")
-      .single();
+    const given = slug(name);
+    const pod = given || `visitor-${total + 1}`;
+    setLines([`$ kubectl run ${pod} --image=hello`]);
+    // The table has no name column, so the name rides in its unused text field. If the database
+    // refuses a name there, the visitor is still counted, and the name stays on their own device.
+    const row = (color: string) =>
+      supabase
+        .from("flowers")
+        .insert({ x: 5 + Math.random() * 90, y: 8 + Math.random() * 84, flower_type: Math.floor(Math.random() * 6), color })
+        .select("id, flower_type")
+        .single();
+    let { data, error } = await row(given || "#1e1e1e");
+    if (error && given) ({ data, error } = await row("#1e1e1e"));
     setBusy(false);
     if (error || !data) {
       setLines((l) => [...l, "Error: the cluster did not answer. Try again in a minute."]);
       return;
     }
     localStorage.setItem(KEY, "true");
-    setPods((p) => [data, ...p].slice(0, SHOWN));
+    localStorage.setItem(NAME_KEY, pod);
+    setSaved(pod);
+    const made = data;
+    setPods((p) => [made, ...p].slice(0, SHOWN));
     setTotal((n) => n + 1);
-    setMine(data.id);
+    setMine(made.id);
     setDeployed(true);
     const say = (text: string, wait: number) => timers.current.push(setTimeout(() => setLines((l) => [...l, text]), wait));
-    say(`pod/${name} created`, 0);
-    say(`$ kubectl get pod ${name}`, 700);
-    say(`${name}   1/1   Running`, 1400);
+    say(`pod/${pod} created`, 0);
+    say(`$ kubectl get pod ${pod}`, 700);
+    say(`${pod}   1/1   Running`, 1400);
   };
 
   const count = total.toLocaleString("en-IN");
@@ -75,8 +93,11 @@ export function Cluster() {
       <Sky names={["Kubernetes", "Docker", "Helm", "ArgoCD", "Istio", "Prometheus", "Grafana", "Linux", "AWS", "Terraform"]} />
       <header>
         <h2 id="cluster-title">Deploy a pod before you go</h2>
-        <p className="lead">This cluster belongs to my visitors. Everyone gets one pod. Deploy yours.</p>
-        <Button label={deployed ? "Your pod is running" : "Deploy my pod"} variant={deployed ? undefined : "primary"} size="lg" isDisabled={deployed || state !== "ready"} isLoading={busy} onClick={deploy} />
+        <p className="lead">This cluster belongs to my visitors. Everyone gets one pod. Name yours and deploy it.</p>
+        {!deployed && (
+          <TextInput label="Name your pod" placeholder="your name" isOptional value={name} onChange={setName} onEnter={deploy} size="lg" autoComplete="given-name" autoCapitalize="off" hasSpellCheck={false} isDisabled={state !== "ready" || busy} containerClassName="pod-name" />
+        )}
+        <Button label={deployed ? (saved ? `${saved} is running` : "Your pod is running") : slug(name) ? `Deploy ${slug(name)}` : "Deploy my pod"} variant={deployed ? undefined : "primary"} size="lg" isDisabled={deployed || state !== "ready"} isLoading={busy} onClick={deploy} />
         <p className="garden-status" role="status">{status}</p>
         {lines.length > 0 && <pre className="term" aria-live="polite">{lines.join("\n")}</pre>}
       </header>
