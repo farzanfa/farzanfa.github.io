@@ -11,13 +11,25 @@ const KEY = "garden-planted"; // the garden's own flag: one entry per visitor, f
 const SHOWN = 1000;
 const PER_NODE = 50;
 const NAME_KEY = "pod-name";
+const ID_KEY = "pod-id";
+const NEAR = 350; // a visitor's own pod lands among the first 350 spots, which every screen size shows
+
+/* A fixed scatter: each pod's spot comes from its id, so the cluster looks the same on every visit
+   and a new pod lands somewhere in the middle of it, not in a corner. */
+const spot = (id: number) => (Math.imul(id ^ (id >>> 15), 2654435761) >>> 0) / 4294967296;
+const scatter = (pods: Pod[], mine: number | null) => {
+  const rest = pods.filter((p) => p.id !== mine).sort((a, b) => spot(a.id) - spot(b.id));
+  const own = pods.find((p) => p.id === mine);
+  if (own) rest.splice(Math.floor(spot(own.id) * Math.min(rest.length, NEAR)), 0, own);
+  return rest;
+};
 
 /* A visitor's name as a pod name: lower case letters, digits and dashes, 16 at most. Nothing else gets through. */
 const slug = (name: string) =>
   name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 16).replace(/-+$/, "");
 
 /* The visitors' cluster. Every visitor deploys one pod, in the same Supabase table the flower garden used,
-   so the count carries on from the flowers. The newest 1,000 are drawn, newest first, 50 to a node. */
+   so the count carries on from the flowers. The newest 1,000 are drawn, scattered, 50 to a node. */
 export function Cluster() {
   const [pods, setPods] = useState<Pod[]>([]);
   const [total, setTotal] = useState(0);
@@ -33,6 +45,8 @@ export function Cluster() {
   useEffect(() => {
     setDeployed(localStorage.getItem(KEY) === "true");
     setSaved(localStorage.getItem(NAME_KEY) ?? "");
+    const own = Number(localStorage.getItem(ID_KEY));
+    if (own) setMine(own);
     supabase
       .from("flowers")
       .select("id, flower_type", { count: "exact" })
@@ -69,6 +83,7 @@ export function Cluster() {
     }
     localStorage.setItem(KEY, "true");
     localStorage.setItem(NAME_KEY, pod);
+    localStorage.setItem(ID_KEY, String(data.id));
     setSaved(pod);
     const made = data;
     setPods((p) => [made, ...p].slice(0, SHOWN));
@@ -86,7 +101,8 @@ export function Cluster() {
     state === "loading" ? "Connecting to the cluster…"
     : state === "offline" ? "The cluster is not reachable right now."
     : `${count} ${total === 1 ? "pod" : "pods"} deployed by visitors.`;
-  const nodes = Array.from({ length: Math.ceil(pods.length / PER_NODE) }, (_, n) => pods.slice(n * PER_NODE, (n + 1) * PER_NODE));
+  const placed = scatter(pods, mine);
+  const nodes = Array.from({ length: Math.ceil(placed.length / PER_NODE) }, (_, n) => placed.slice(n * PER_NODE, (n + 1) * PER_NODE));
 
   return (
     <section id="playground" className="container garden" aria-labelledby="cluster-title">
