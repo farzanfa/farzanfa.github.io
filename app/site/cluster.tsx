@@ -12,6 +12,8 @@ const SHOWN = 1000;
 const PER_NODE = 50;
 const NAME_KEY = "pod-name";
 const ID_KEY = "pod-id";
+const LETTERS = "bcdfghjklmnpqrstvwxz2456789"; // the letters Kubernetes itself uses: no vowels, so no accidental words
+const code = () => Array.from({ length: 5 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join("");
 const NEAR = 350; // a visitor's own pod lands among the first 350 spots, which every screen size shows
 
 /* A fixed scatter: each pod's spot comes from its id, so the cluster looks the same on every visit
@@ -40,10 +42,12 @@ export function Cluster() {
   const [lines, setLines] = useState<string[]>([]);
   const [name, setName] = useState("");
   const [saved, setSaved] = useState("");
+  const [tail, setTail] = useState("");
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
     setDeployed(localStorage.getItem(KEY) === "true");
+    setTail(code());
     setSaved(localStorage.getItem(NAME_KEY) ?? "");
     const own = Number(localStorage.getItem(ID_KEY));
     if (own) setMine(own);
@@ -63,8 +67,8 @@ export function Cluster() {
   const deploy = async () => {
     if (deployed || busy || state !== "ready") return;
     setBusy(true);
-    const given = slug(name);
-    const pod = given || `visitor-${total + 1}`;
+    const given = slug(name) && `${slug(name)}-${tail}`;
+    const pod = given || `visitor-${total + 1}-${tail}`;
     setLines([`$ kubectl run ${pod} --image=hello`]);
     // The table has no name column, so the name rides in its unused text field. If the database
     // refuses a name there, the visitor is still counted, and the name stays on their own device.
@@ -113,7 +117,7 @@ export function Cluster() {
         {!deployed && (
           <TextInput label="Name your pod" placeholder="your name" isOptional value={name} onChange={setName} onEnter={deploy} size="lg" autoComplete="given-name" autoCapitalize="off" hasSpellCheck={false} isDisabled={state !== "ready" || busy} containerClassName="pod-name" />
         )}
-        <Button label={deployed ? (saved ? `${saved} is running` : "Your pod is running") : slug(name) ? `Deploy ${slug(name)}` : "Deploy my pod"} variant={deployed ? undefined : "primary"} size="lg" isDisabled={deployed || state !== "ready"} isLoading={busy} onClick={deploy} />
+        <Button label={deployed ? (saved ? `${saved} is running` : "Your pod is running") : slug(name) ? `Deploy ${slug(name)}-${tail}` : "Deploy my pod"} variant={deployed ? undefined : "primary"} size="lg" isDisabled={deployed || state !== "ready"} isLoading={busy} onClick={deploy} />
         <p className="garden-status" role="status">{status}</p>
         {lines.length > 0 && <pre className="term" aria-live="polite">{lines.join("\n")}</pre>}
       </header>
