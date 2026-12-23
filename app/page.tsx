@@ -3,12 +3,14 @@ import { builds, community, learning, links, roles, skills } from "@/lib/portfol
 import { Contact } from "./site/contact";
 import { GardenPlot } from "./site/garden-plot";
 import { MenuLinks } from "./site/menu";
+import { Motion } from "./site/motion";
 import { Pipeline } from "./site/pipeline";
 import { Mark, Sky, Tools } from "./site/tool";
 
 export default function Home() {
   return (
     <>
+      <Motion />
       <header className="bar">
         <nav className="container" aria-label="Main">
           <a href="#home" className="wordmark"><img src="/logo.svg" alt="" width={40} height={40} />Farzan F A</a>
