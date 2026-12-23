@@ -19,7 +19,7 @@ export function StructuredData() {
     knowsAbout: [...site.roles, "Site Reliability Engineering", "DevOps", "Platform Engineering", ...skills.flatMap((s) => s.tools)],
     hasOccupation: site.roles.map((name) => ({ "@type": "Occupation", name })),
     memberOf: { "@type": "Organization", name: "AWS User Group Trivandrum", url: links.userGroup },
-    makesOffer: offers.map((o) => ({ "@type": "Offer", name: o.name, description: o.detail, itemOffered: { "@type": "Service", name: `${o.name}: SRE, DevOps and platform engineering`, description: services.join(". ") } })),
+    makesOffer: offers.map((o) => ({ "@type": "Offer", name: o.name, description: o.detail, itemOffered: { "@type": "Service", name: `${o.name}: SRE, DevOps and platform engineering`, description: services.map((s) => s.name).join(". ") } })),
   };
   const graph = {
     "@context": "https://schema.org",

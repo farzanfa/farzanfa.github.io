@@ -151,8 +151,9 @@ main > section { position: relative; isolation: isolate; }
 .offers h3, .take h3, .faq h3 { margin-bottom: var(--space-sm); font-size: var(--text-xl); letter-spacing: -0.01em; }
 .offers p, .take li, .faq p { color: var(--color-ink-2); }
 .take { margin-top: var(--space-md); }
-.take ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-xl); margin-block: var(--space-md) var(--space-xl); }
-.take li { padding-top: var(--space-sm); border-top: 1px solid var(--color-rule-2); }
+.take ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-xl); margin-block: var(--space-md) var(--space-xl); }
+.take li { padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2); }
+.take strong { display: block; margin-bottom: var(--space-2xs); color: var(--color-ink); font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; }
 .faq { margin-top: var(--space-2xl); }
 .faq details { border-top: 1px solid var(--color-rule-2); }
 .faq summary { display: flex; align-items: center; min-height: 56px; font-size: var(--text-lg); font-weight: 500; cursor: pointer; }

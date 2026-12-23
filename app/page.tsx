@@ -131,8 +131,8 @@ export default function Home() {
             {offers.map((o) => <li key={o.name}><h3>{o.name}</h3><p>{o.detail}</p></li>)}
           </ul>
           <article className="take">
-            <h3>What I can take on</h3>
-            <ul>{services.map((s) => <li key={s}>{s}</li>)}</ul>
+            <h3>Problems I can take off your plate</h3>
+            <ul>{services.map((s) => <li key={s.name}><strong>{s.name}</strong>{s.detail}</li>)}</ul>
             <Button label="Email me about your project" variant="primary" size="lg" href={`mailto:${links.email}`} />
           </article>
           <article className="faq">

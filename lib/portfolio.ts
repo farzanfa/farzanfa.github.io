@@ -151,16 +151,16 @@ export const offers = [
   { name: "Consulting", detail: "A review of how you ship and run software, with a short list of what to fix first and help fixing it." },
 ];
 
-/* What I take on, each one something I have already done in the roles above. */
+/* What I take on, written as the problems teams actually bring. Each rests on work in the roles above. */
 export const services = [
-  "Kubernetes and Amazon EKS: production cluster upgrades, Istio service mesh, capacity with Karpenter",
-  "CI/CD and GitOps with Jenkins, GitHub Actions and ArgoCD, from commit to production release",
-  "AWS infrastructure as code with Terraform, with security built in",
-  "Monitoring and logging with Prometheus, Grafana, Loki, OpenSearch and CloudWatch",
-  "Incident response and root-cause analysis, through to the long-term fix",
-  "Release governance: approval gates, environment promotion and runbooks",
-  "Edge and API security with CloudFront, AWS WAF and secret rotation",
-  "Linux administration, Nginx and Docker",
+  { name: "Design a production environment", detail: "Plan the AWS accounts, networking, Kubernetes clusters and security for a product going live, then build it in Terraform so it can be rebuilt on demand." },
+  { name: "Bring the cloud bill down", detail: "Find what is idle or oversized, then right-size clusters with Karpenter and autoscaling, without trading away reliability." },
+  { name: "Plan and build CI/CD end to end", detail: "Design the whole path from commit to production: pipelines, GitOps with ArgoCD, environment promotion and approval gates." },
+  { name: "Upgrade Kubernetes without downtime", detail: "Take EKS clusters, production included, to a current version with canary rollouts, backups and a way back." },
+  { name: "Stop the same incident twice", detail: "Trace an outage to its root cause, then fix the timeouts, retries and validation that let it happen." },
+  { name: "See problems before customers do", detail: "Set up monitoring, logging and alerting with Prometheus, Grafana and Loki, tuned so an alert means something." },
+  { name: "Make releases safe and boring", detail: "Add release governance, rollbacks and runbooks, so shipping on a Friday stops being a brave act." },
+  { name: "Lock down what faces the internet", detail: "Put CloudFront and AWS WAF in front of your APIs, rotate secrets automatically and tighten access with SSO." },
 ];
 
 /* Questions people ask before hiring, answered the way I would across a table. */
