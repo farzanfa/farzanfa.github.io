@@ -1,7 +1,7 @@
 import { Button } from "@astryxdesign/core/Button";
 import { builds, community, faq, learning, links, offers, roles, services, skills } from "@/lib/portfolio";
 import { Contact } from "./site/contact";
-import { Uptime } from "./site/uptime";
+import { Cluster } from "./site/cluster";
 import { MenuLinks } from "./site/menu";
 import { Motion } from "./site/motion";
 import { Pipeline } from "./site/pipeline";
@@ -141,7 +141,7 @@ export default function Home() {
           </article>
         </section>
 
-        <Uptime />
+        <Cluster />
         <Contact />
       </main>
 

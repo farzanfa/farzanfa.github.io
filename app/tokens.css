@@ -16,7 +16,7 @@
   /* glass: a clear tinted pane that blurs and saturates what is behind it, lit along its top edge */
   --glass: oklch(32% 0.006 270 / 0.52); --glass-solid: oklch(24% 0.005 270); --glass-edge: oklch(100% 0 0 / 0.12); --glass-shine: oklch(100% 0 0 / 0.26); --glass-shadow: oklch(0% 0 0 / 0.36);
   --glass-filter: blur(22px) saturate(180%); --glass-light: inset 0 1px 0 var(--glass-shine), inset 0 0 0 1px var(--glass-edge), 0 10px 32px var(--glass-shadow);
-  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Geist", ui-sans-serif, system-ui, sans-serif; --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Geist", ui-sans-serif, system-ui, sans-serif; --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Geist", ui-sans-serif, system-ui, sans-serif;
   --radius-card: 28px; --radius-control: 999px; --radius-tag: 999px; --space-card: 32px;
   --tracking-display: -0.025em; --display-weight: 600;
 }

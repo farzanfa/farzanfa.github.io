@@ -271,24 +271,17 @@ main > section { position: relative; isolation: isolate; }
 .garden-status { min-height: 2lh; margin-top: var(--space-md); color: var(--color-ink-2); }
 .plot { position: relative; height: 400px; border-radius: var(--radius-card); background: var(--color-paper-2); overflow: hidden; }
 .plot[data-open] { cursor: crosshair; }
-/* uptime game: a small cluster. Pods crash during a 30-second shift and a click restarts them.
-   State is carried by the glyph as well as the colour: the Kubernetes wheel, an exclamation mark, an ellipsis. */
-.plot.cluster { height: auto; padding: var(--space-xl); }
-.pods { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-sm); }
-.pods button { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--space-md); background: var(--color-paper-3); color: var(--color-on-fill); font-size: var(--text-xl); font-weight: 600; cursor: default; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
-.pod-mark { --mark: color-mix(in oklab, var(--color-success), var(--color-ink) 40%); width: 44%; height: 44%; }
-.pods [data-pod="down"] { background: var(--color-error); cursor: pointer; animation: crash var(--dur-long) var(--ease-out); }
-.pods [data-pod="down"]:hover { background: color-mix(in oklab, var(--color-error), var(--color-ink) 16%); }
-.pods [data-pod="down"]:active { transform: scale(0.94); }
-.pods [data-pod="restarting"] { background: var(--color-accent-fill); }
-.cluster[data-phase="idle"] .pods { opacity: 0.45; }
-.cluster[data-phase="done"] .pods { opacity: 0.12; }
-.cluster figcaption { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-md); padding: var(--space-xl); background: color-mix(in oklab, var(--color-paper-2), transparent 14%); text-align: center; animation: rise var(--dur-long) var(--ease-out); }
-.cluster figcaption strong { font-size: var(--text-3xl); letter-spacing: -0.03em; }
-.cluster figcaption p { max-width: 26em; color: var(--color-ink-2); }
-.shift { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2xs) var(--space-md); margin-top: var(--space-lg); color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
-.shift dd { margin: 0; color: var(--color-ink); font-weight: 600; }
-@keyframes crash { from { transform: scale(1.14); } }
+/* visitors' cluster: the garden, the DevOps way. Each visitor's entry is one small pod, 50 to a node,
+   newest first. Six quiet shades stand for the six kinds the table has always stored. A visitor's own
+   pod is green and arrives with a pop; the terminal lines beside it are real output for what just happened. */
+.plot.cluster { height: auto; padding: var(--space-lg); }
+.nodes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-sm); }
+.nodes > li { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--space-3xs); align-content: start; padding: var(--space-xs); border-radius: var(--space-sm); background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-rule-2); }
+.nodes i { aspect-ratio: 1; border-radius: var(--space-3xs); background: color-mix(in oklab, var(--color-accent) var(--tone, 40%), var(--color-paper-3)); }
+.nodes [data-kind="1"] { --tone: 55%; } .nodes [data-kind="2"] { --tone: 70%; } .nodes [data-kind="3"] { --tone: 25%; } .nodes [data-kind="4"] { --tone: 85%; } .nodes [data-kind="5"] { --tone: 12%; }
+.nodes [data-mine] { position: relative; z-index: 1; background: color-mix(in oklab, var(--color-success), var(--color-ink) 45%); box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px color-mix(in oklab, var(--color-success), var(--color-ink) 45%); animation: land var(--dur-reveal) var(--ease-out); }
+@keyframes land { from { transform: scale(6); opacity: 0; } }
+.term { margin-top: var(--space-md); padding: var(--space-md); border-radius: var(--space-sm); background: var(--color-paper-2); color: var(--color-ink-2); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .plot img { position: absolute; width: 16px; height: auto; transform: translate(-50%, -50%); pointer-events: none; }
 
 /* contact, close */
@@ -341,7 +334,7 @@ main > section { position: relative; isolation: isolate; }
   .experience > ol > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .community { padding: var(--space-lg); gap: var(--space-xl); } .community > img { width: 160px; justify-self: start; }
   .more li { grid-template-columns: 28px minmax(0, 1fr); } .more p { grid-column: 2; }
-  .plot { height: 320px; } .plot.cluster { padding: var(--space-sm); } .pods { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2xs); } .pods button { border-radius: var(--space-sm); }
+  .plot { height: 320px; } .plot.cluster { padding: var(--space-sm); } .nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); } .nodes > li:nth-child(n + 9) { display: none; }
 }
 @media (max-width: 22.5rem) {
   .panel { padding-inline: var(--space-sm); }
